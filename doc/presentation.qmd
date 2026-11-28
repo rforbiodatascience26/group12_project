@@ -3,45 +3,9 @@ format:
   revealjs: 
     theme: serif
 ---
+## Slide 1
 
-## Gene Expression Analysis of Breast Cancer
-
-::: content
--   Breast cancer is a heterogeneous disease, with molecular differences between tumour subtypes.
-
--   Gene expression profiling allows us to investigate differences in transcriptional activity between tissue samples.
-
--   Microarray technology measures the expression levels of thousands of probe sets simultaneously.
-
--   Our project investigates gene expression differences between breast tumour samples and normal breast tissue.
-
--   **Main research question:** *Which gene expression patterns distinguish breast tumour samples from normal breast tissue in the GSE7904 dataset?*
-
-![](images/clipboard-1197712742.png){width="500" fig-align="center"}
-:::
-
-## Dataset and Study Design
-
-::: content
-| Characteristic          | Description                                    |
-|-------------------------|------------------------------------------------|
-| Data source             | NCBI Gene Expression Omnibus (GEO)             |
-| GEO accession           | GSE7904                                        |
-| Organism                | *Homo sapiens*                                 |
-| Platform                | GPL570 — Affymetrix Human Genome U133 Plus 2.0 |
-| Total samples           | 62                                             |
-| Expression measurements | 54,675 probe sets                              |
-
--   Groups used in the main comparison:
-
-    -   Tumour: 43 samples (Basal, non-BLC and BRCA1)
-
-    -   Normal breast: 7 samples
-
-    -   Normal organelle: 12 samples — kept separate and excluded from the primary comparison
-
-        ![](images/clipboard-3300357376.png)
-:::
+## Slide 2
 
 ## Slide 3
 
@@ -53,20 +17,106 @@ format:
 
 ## Slide 7
 
-## Slide 8
+## Differential expression analysis - Linear models
+
+::::: columns
+::: {.column width="50%"}
+-   dChip-normalized data
+-   Not log2() scaled
+-   Mean–variance dependence
+
+VSN-transformation
+
+```{r}
+#| echo: true
+#| code-overflow: scroll
+#| code-block-height: 100px
+# Extract only numerical expression columns
+expr <- dat_clean_aug |>
+  select(starts_with("GSM")) |>
+  as.matrix()
+# Fit VSN without additional sample-specific calibration
+vsn_fit <- vsn2(expr, calib = "none")
+
+# Transform expression values
+expr_vsn <- predict(vsn_fit, newdata = expr)
+
+# Reconstruct the wide-format dataset
+dat_clean_aug_vsn <- bind_cols(
+  dat_clean_aug |> select(-starts_with("GSM")),
+  as.data.frame(expr_vsn)
+)
+```
+
+\![\](results/figures/05_key_plot_1.png){fig-alt="Relationship between mean expression and standard deviation" width="80%"}
+
+Nest and group by probe
+
+```{r}
+#| echo: true
+#| code-overflow: scroll
+#| code-block-height: 80px
+dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long |>
+  dplyr::filter(!is.na(probe_id)) |>
+  dplyr::group_by(probe_id) |>
+  tidyr::nest()
+```
+:::
+
+::: {.column width="50%"}
+Creating the model object
+
+```{r}
+#| echo: true
+#| code-overflow: scroll
+#| code-block-height: 100px
+dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long_nested |>
+  ungroup() |>
+  mutate(
+    model_object = map(
+      data,
+      ~lm(expression ~ state, data = .x)
+    ),
+    model_object_tidy = map(
+      model_object,
+      ~tidy(.x, conf.int = TRUE, conf.level = 0.95)
+    )
+  )
+```
+
+Volcano plot
+
+```{r}
+#| echo: true
+#| code-overflow: scroll
+#| code-block-height: 80px
+
+volcano_plot <- ggplot(dat_estimates,
+           aes(x = estimate, y = -log10(p_adj))) +
+           geom_point(
+           aes(color = significant),
+          alpha = 0.5
+         ) +
+         labs(
+         title = "Volcano plot of VSN-transformed expression",
+         x = "Estimated difference in VSN-transformed expression",
+        y = "-log10(adjusted p-value)"
+        )+
+        scale_color_manual(
+        values = c("FALSE" = "#F8766D",
+                    "TRUE" = "#00BFC4")
+        ) +
+      theme_minimal() +
+      theme(legend.position = "none")
+
+
+
+```
+
+\![\](results/figures/05_key_plot_2.png){fig-alt="Volcano plot" width="80%"}
+:::
+:::::
 
 ## Slide 9
 
 ## Slide 10
-
-
-```{=html}
-<style>
-.reveal .slide h2 {
-  font-size: 50px;
-}
-.content {
-  font-size: 20px;
-}
-</style>
-```
