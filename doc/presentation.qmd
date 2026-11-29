@@ -1,0 +1,72 @@
+---
+format:
+  revealjs: 
+    theme: serif
+---
+
+## Gene Expression Analysis of Breast Cancer
+
+::: content
+-   Breast cancer is a heterogeneous disease, with molecular differences between tumour subtypes.
+
+-   Gene expression profiling allows us to investigate differences in transcriptional activity between tissue samples.
+
+-   Microarray technology measures the expression levels of thousands of probe sets simultaneously.
+
+-   Our project investigates gene expression differences between breast tumour samples and normal breast tissue.
+
+-   **Main research question:** *Which gene expression patterns distinguish breast tumour samples from normal breast tissue in the GSE7904 dataset?*
+
+![](images/clipboard-1197712742.png){width="500" fig-align="center"}
+:::
+
+## Dataset and Study Design
+
+::: content
+| Characteristic          | Description                                    |
+|-------------------------|------------------------------------------------|
+| Data source             | NCBI Gene Expression Omnibus (GEO)             |
+| GEO accession           | GSE7904                                        |
+| Organism                | *Homo sapiens*                                 |
+| Platform                | GPL570 — Affymetrix Human Genome U133 Plus 2.0 |
+| Total samples           | 62                                             |
+| Expression measurements | 54,675 probe sets                              |
+
+-   Groups used in the main comparison:
+
+    -   Tumour: 43 samples (Basal, non-BLC and BRCA1)
+
+    -   Normal breast: 7 samples
+
+    -   Normal organelle: 12 samples — kept separate and excluded from the primary comparison
+
+        ![](images/clipboard-3300357376.png)
+:::
+
+## Slide 3
+
+## Slide 4
+
+## Slide 5
+
+## Slide 6
+
+## Slide 7
+
+## Slide 8
+
+## Slide 9
+
+## Slide 10
+
+
+```{=html}
+<style>
+.reveal .slide h2 {
+  font-size: 50px;
+}
+.content {
+  font-size: 20px;
+}
+</style>
+```
