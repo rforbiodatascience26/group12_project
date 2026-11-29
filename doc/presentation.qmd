@@ -2,7 +2,10 @@
 format:
   revealjs: 
     theme: serif
+execute: 
+  eval: false
 ---
+
 ## Slide 1
 
 ## Slide 2
@@ -13,9 +16,85 @@ format:
 
 ## Slide 5
 
-## Slide 6
+## Dataset Composition
 
-## Slide 7
+:::: {.columns}
+
+::: {.column width="50%"}
+![](../results/figures/sample_composition.png){width=85%}
+:::
+
+::: {.column width="50%"}
+![](../results/figures/characteristics_distribution.png){width=85%}
+:::
+
+::::
+
+**Key finding:** The dataset contains 43 tumour and 7 normal breast samples, showing a substantial group imbalance.
+
+
+## Global Expression Distributions
+
+:::: {.columns}
+
+::: {.column width="35%"}
+
+#### Group Summary
+
+
+| Tissue group | n | Mean of sample medians |
+|---|---:|---:|
+| Normal breast | 7 | 63.21 |
+| Tumour | 43 | 64.00 |
+
+:::
+
+::: {.column width="45%"}
+![](../results/figures/boxplots_by_tissue_group.png){width=100% style="transform: translateX(150px);"}
+:::
+
+::::
+
+**Key finding:** Global expression distributions overlap between tumour and normal samples.
+
+## Expression Value Distribution
+
+:::: {.columns}
+
+::: {.column width="45%"}
+**Full distribution**
+
+![](../results/figures/histogram_full.png){width=85%}
+:::
+
+::: {.column width="55%"}
+**Zoomed distribution**
+
+![](../results/figures/histogram_zoomed.png){width=75%}
+:::
+
+::::
+::: {style="font-size: 0.7em;"}
+
+**Key finding:** Expression values are strongly right-skewed, with most measurements concentrated at low values and a long upper tail.
+:::
+
+## ESR1 Expression Heterogeneity
+
+:::: {.columns}
+
+::: {.column width="70%"}
+![](../results/figures/boxplots_selected.png){width=85%}
+:::
+
+::: {.column width="30%"}
+### Key finding
+
+ESR1 expression varies across samples and probe sets, highlighting expression heterogeneity.
+:::
+
+::::
+
 
 ## Differential expression analysis - Linear models
 
