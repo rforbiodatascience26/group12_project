@@ -514,7 +514,7 @@ ggsave(
 )
 
 ggsave(
-  filename = here("results", "05_key_plot_2.png"),
+  filename = here("results/figures", "05_key_plot_2.png"),
   plot = volcano_plot,
   width = 7,
   height = 5,
