@@ -551,44 +551,12 @@
 <li>Not log2() scaled / Mean–variance dependence</li>
 </ul>
 <p>VSN-transformation</p>
-<<<<<<< HEAD
-<div class="cell" data-code-block-height="100px">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r code-overflow-scroll number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="co"># Extract only numerical expression columns</span></span>
-<span id="cb1-2"><a href=""></a>expr <span class="ot">&lt;-</span> dat_clean_aug <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a href=""></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">"GSM"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-4"><a href=""></a>  <span class="fu">as.matrix</span>()</span>
-<span id="cb1-5"><a href=""></a><span class="co"># Fit VSN without additional sample-specific calibration</span></span>
-<span id="cb1-6"><a href=""></a>vsn_fit <span class="ot">&lt;-</span> <span class="fu">vsn2</span>(expr, <span class="at">calib =</span> <span class="st">"none"</span>)</span>
-<span id="cb1-7"><a href=""></a></span>
-<span id="cb1-8"><a href=""></a><span class="co"># Transform expression values</span></span>
-<span id="cb1-9"><a href=""></a>expr_vsn <span class="ot">&lt;-</span> <span class="fu">predict</span>(vsn_fit, <span class="at">newdata =</span> expr)</span>
-<span id="cb1-10"><a href=""></a></span>
-<span id="cb1-11"><a href=""></a><span class="co"># Reconstruct the wide-format dataset</span></span>
-<span id="cb1-12"><a href=""></a>dat_clean_aug_vsn <span class="ot">&lt;-</span> <span class="fu">bind_cols</span>(</span>
-<span id="cb1-13"><a href=""></a>  dat_clean_aug <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span><span class="fu">starts_with</span>(<span class="st">"GSM"</span>)),</span>
-<span id="cb1-14"><a href=""></a>  <span class="fu">as.data.frame</span>(expr_vsn)</span>
-<span id="cb1-15"><a href=""></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>![](results/figures/05_key_plot_1.png){fig-alt=“Relationship between mean expression and standard deviation” width=“80%”}</p>
-<p>Nest and group by probe</p>
-<div class="cell" data-code-block-height="80px">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r code-overflow-scroll number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>dat_clean_aug_vsn_long_nested <span class="ot">&lt;-</span> dat_clean_aug_vsn_long <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href=""></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(probe_id)) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href=""></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(probe_id) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a href=""></a>  tidyr<span class="sc">::</span><span class="fu">nest</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-=======
 <p><img data-src="../results/figures/05_key_plot_1.png" style="object-fit: contain;;width:100.0%" height="350"></p>
->>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 </div><div class="column" style="width:50%;">
 <div style="transform: translateY(100px);">
 <p>Volcano plot</p>
 <p><img data-src="../results/figures/05_key_plot_2.png" style="object-fit: contain;;width:100.0%" height="400"></p>
 </div>
-<<<<<<< HEAD
-<p>![](results/figures/05_key_plot_2.png){fig-alt=“Volcano plot” width=“80%”}</p>
-=======
->>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 </div></div>
 </section>
 <section id="pca-from-expression-matrix-to-sample-map" class="slide level2 smaller">
@@ -610,21 +578,13 @@
 <p><strong>Key finding:</strong> PC1 and PC2 explain 28% of the variance, and normal breast samples form a distinct cluster (exploratory, only 7 normal samples).</p>
 </div><div class="column" style="width:42%;">
 <div class="panel-tabset">
-<<<<<<< HEAD
 <ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">PCA</a></li><li><a href="#tabset-1-2">Heatmap</a></li></ul>
-=======
-<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">PCA</a></li><li><a href="#tabset-1-2">Variance</a></li></ul>
->>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 <div class="tab-content">
 <div id="tabset-1-1">
 <p><img data-src="../results/figures/06_pca_scatter.png" alt="PCA of samples coloured by tissue group" height="360"></p>
 </div>
 <div id="tabset-1-2">
-<<<<<<< HEAD
 <p><img data-src="../results/figures/06_heatmap_top_variable.png" alt="Clustered heatmap of the 50 most variable probes" height="360"></p>
-=======
-<p><img data-src="../results/figures/06_variance_plot.png" alt="" height="360"></p>
->>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 </div>
 </div>
 </div>
