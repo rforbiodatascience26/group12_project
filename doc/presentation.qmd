@@ -160,14 +160,12 @@ ESR1 expression varies across samples, with elevated signals in a subset of tumo
 -   dChip-normalized data
 -   Not log2() scaled / Mean–variance dependence
 
-
 VSN-transformation
 
 ![](../results/figures/05_key_plot_1.png){width="100%" height="350px" style="object-fit: contain;"}
 :::
 
 ::: {.column width="50%"}
-
 Volcano plot
 
 ![](../results/figures/05_key_plot_2.png){width="100%" height="400px" style="object-fit: contain;"}
