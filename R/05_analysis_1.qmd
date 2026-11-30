@@ -40,7 +40,6 @@ library(gridExtra)
 
 ```{r}
 #| label: 05_load-data 
-# TODO: replace with the real loading code 
  metadata_aug<- read_rds(here("data", "03_sample_metadata_aug.rds"))
  dat_clean <-read_tsv(here("data", "02_dat_clean.tsv"))
 ```
@@ -49,7 +48,6 @@ library(gridExtra)
 
 ```{r}
 #| label: 05_checks 
-# TODO: dimensions, column types, missing values, sample IDs
 
 #Dimensions, column types
 head(dat_clean, n = 10)
@@ -72,8 +70,6 @@ Repeated gene entries arise because platforms such as the Affymetrix Human Genom
 
 ## Analysis
 
-### **Define the primary hypothesis**
-
 **Research question:** Does expression of probes differ between tumour and normal breast tissue?
 
 ### Exploring data for differential expression analysis
@@ -83,6 +79,7 @@ Repeated gene entries arise because platforms such as the Affymetrix Human Genom
 We reshape `dat_clean` into long format so that all sample IDs (`GSM...`) sit in a single `sample` column and their measurements sit in a single `expression` column, while retaining `probe_id` and `gene_id` for each row. This makes it easy to visualize expression distributions across samples.
 
 ```{r}
+#| label: 05_long_data
 dat_clean_long <- pivot_longer(data = dat_clean ,
                                        cols = starts_with("GSM"),
                                        names_to = "sample", 
@@ -92,12 +89,14 @@ dat_clean_long <- pivot_longer(data = dat_clean ,
 Checking whether all expression values are numeric and finite.
 
 ```{r}
+#| label: 05_numeric_finite
 all(is.numeric(dat_clean_long$expression) & is.finite(dat_clean_long$expression))
 ```
 
 #### Distribution of expressions
 
 ```{r}
+#| label: 05_distribution
 p1 <- ggplot(dat_clean_long,aes(x=expression))+
   geom_histogram(bins = 50) +
   theme_minimal() +
@@ -114,6 +113,7 @@ The original expression data is heavily right-skewed on the linear scale, with m
 #### Check for outliers using boxplot
 
 ```{r}
+#| label: 05_box_plot
 ggplot(dat_clean_long, aes(y = expression)) +
   geom_boxplot() +
   theme_minimal() +
@@ -125,6 +125,7 @@ ggplot(dat_clean_long, aes(y = expression)) +
 The boxplot of raw expression values shows the median and interquartile range compressed near zero due to extreme right-skewness, with extensive high-intensity outliers reaching above 40,000 and some negative values below zero.
 
 ```{r}
+#| label: 05_expression_value_highest
 # 1. See the highest expression values and which probe + sample they belong to
 dat_clean_long |>
   arrange(desc(expression)) |>
@@ -146,6 +147,7 @@ We chose not to exclude the highest observation (`41,916.43` for probe `217161_x
 #### Investigate extreme low expression values
 
 ```{r}
+#| label: 05_expression_value_lowest
 # 10 lowest expression values
 dat_clean_long |>
   arrange(expression) |>
@@ -157,6 +159,7 @@ Inspecting the lowest values in the dChip-normalized dataset revealed large nega
 #### How frequent are the negative values
 
 ```{r}
+#| label: 05_data_summary_1
 dat_clean_long |>
   summarise(
     total = n(),
@@ -172,6 +175,7 @@ Across 2,733,750 total long-format expression entries, 152,899 (5.59%) are negat
 #### Investigating the distribution of negative values
 
 ```{r}
+#| label: 05_data_summary_2
 summary(dat_clean_long$expression[
   dat_clean_long$expression < 0
 ])
@@ -184,7 +188,7 @@ summary(dat_clean_long$expression[
 
 -   25% of negative values are between −6.09 and 0.
 
-### Applying VSN transformation
+### Applying VSN (Variance Stabilizing Normalization)
 
 Based on our exploratory findings-strong right-skewness on a linear scale, upper intensities up to 41,916.43, and 152,899 (5.59%) negative plus 13 zero values (mostly modest negatives around a median of -19.00, down to -5,899.13)-we chose VSN over a direct log2() transformation or ad-hoc filtering/offsetting because it handles negative and zero values naturally, compresses extreme high values, and stabilizes variance while retaining potentially informative measurements.
 
@@ -193,6 +197,7 @@ Furthermore, microarray expression measurements are known to potentially exhibit
 VSN is specifically developed for microarray expression data that exhibit mean–variance dependence. It is an established statistical method designed to address the relationship between expression intensity and measurement variability.
 
 ```{r}
+#| label: 05_clean_from_gene_id
 dat_clean_aug <- dat_clean |>
  select(-gene_id)
 ```
@@ -200,6 +205,7 @@ dat_clean_aug <- dat_clean |>
 Getting rid of gene id, since we are going to investigate the probes.
 
 ```{r}
+#| label: 05_vsn_transformation
 # Extract only numerical expression columns
 expr <- dat_clean_aug |>
   select(starts_with("GSM")) |>
@@ -225,10 +231,12 @@ dat_clean_aug_vsn <- bind_cols(
 Checking whether the probe order stays the same after transformation.
 
 ```{r}
+#| label: 05_check_order_vsn
 identical(dat_clean_aug$probe_id, dat_clean_aug_vsn$probe_id)
 ```
 
 ```{r}
+#| label: 05_check_dim_vsn
 identical(dim(dat_clean_aug), dim(dat_clean_aug_vsn))
 ```
 
@@ -243,6 +251,7 @@ Used code: meanSdPlot(expr_vsn, plot = FALSE)
 A function from the vsn package that investigates the relationship between mean expression and standard deviation.
 
 ```{r}
+#| label: 05_original_vs_vsn
 p2 <- meanSdPlot(expr, plot = FALSE)$gg +
   ggtitle("Before VSN") +
   theme(legend.position = "bottom")
@@ -272,6 +281,7 @@ VSN has achived:
 -   Produced a more appropriate expression scale for differential expression analysis.
 
 ```{r}
+#| label: 05_checking_outliers
 # Before VSN
 boxplot(expr,
         outline = FALSE,
@@ -297,6 +307,7 @@ There are no glaring sample-level outliers for the original expression values.
 #### Creating the long format of vsn expressions
 
 ```{r}
+#| label: 05_long_data_vsn
 dat_clean_aug_vsn_long <- pivot_longer(data = dat_clean_aug_vsn ,
                                        cols = starts_with("GSM"),
                                        names_to = "sample", 
@@ -306,18 +317,7 @@ dat_clean_aug_vsn_long <- pivot_longer(data = dat_clean_aug_vsn ,
 Distribution of expressions
 
 ```{r}
-p4 <- ggplot(dat_clean_aug_vsn_long,aes(x=expression))+
-  geom_histogram(bins = 50) +
-  theme_minimal() +
-  labs(
-    title = "Distribution of VSN-transformed expression",
-    x = "Expression",
-    y = "Frequency"
-  )
-p4
-```
-
-```{r}
+#| label: 05_distribution_vsn
 p4 <- ggplot(dat_clean_aug_vsn_long,aes(x=expression))+
   geom_histogram(bins = 50) +
   theme_minimal() +
@@ -346,11 +346,13 @@ The VSN-transformed expression data are more suitable for linear modelling prima
 #### Adding the state column
 
 ```{r}
+#| label: 05_tissue_group
 glimpse(metadata_aug)
 count(metadata_aug, tissue_group)
 ```
 
 ```{r}
+#| label: 05_match_tissue_group
 dat_clean_aug_vsn_long <- dat_clean_aug_vsn_long |>
   left_join(
     metadata_aug |> select(sample_id, tissue_group),
@@ -359,6 +361,7 @@ dat_clean_aug_vsn_long <- dat_clean_aug_vsn_long |>
 ```
 
 ```{r}
+#| label: 05_tissue_group_na
 # See all tissue_group values (including NA for unmatched samples)
 count(dat_clean_aug_vsn_long, tissue_group)
 
@@ -369,6 +372,7 @@ dat_clean_aug_vsn_long |>
 ```
 
 ```{r}
+#| label: 05_state_column
 dat_clean_aug_vsn_long <- dat_clean_aug_vsn_long |>
   filter(tissue_group %in% c("Tumour", "Normal breast")) |>
   mutate(
@@ -379,21 +383,24 @@ dat_clean_aug_vsn_long <- dat_clean_aug_vsn_long |>
 ```
 
 ```{r}
+#| label: 05_state_na
 sum(is.na(dat_clean_aug_vsn_long$state))
 ```
 
 We don't need the sample
 
 ```{r}
+#| label: 05_clean_from_sample
 dat_clean_aug_vsn_long <- dat_clean_aug_vsn_long |>
                          select(-sample)
 ```
 
 #### Nest, and group by probe
 
-Creating a dplyr pipeline, using the group_by() function to group dat_clean_aug_vsn_long dataset by probe and then adding the nest() to the pipeline.
+Creating a dplyr pipeline, using the group_by() function to group dat_clean_aug_vsn_long data set by probe and then adding the nest() to the pipeline.
 
 ```{r}
+#| label: 05_nest_group
 dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long |>
   dplyr::filter(!is.na(probe_id)) |>
   dplyr::group_by(probe_id) |>
@@ -409,6 +416,7 @@ Using the map()-function, adding a new line to the pipeline, where we add a new 
 ### Creating the model object then the tidy model object
 
 ```{r}
+#| label: 05_model_object
 dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long_nested |>
   ungroup() |>
   mutate(
@@ -426,23 +434,19 @@ dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long_nested |>
 #### Estimates for the data
 
 ```{r}
+#| label: 05_calc_estimates
 dat_estimates <- unnest(dat_clean_aug_vsn_long_nested, model_object_tidy)
-```
-
-```{r}
 dat_estimates
 ```
 
 Keeping only the 5 columns that we need.
 
 ```{r}
+#| label: 05_clean_estimates
 dat_estimates <- dat_estimates |>
   filter(term == "state") |>
   select(probe_id, p.value, estimate, conf.low, conf.high) |>
   ungroup()
-```
-
-```{r}
 dat_estimates
 ```
 
@@ -451,6 +455,7 @@ dat_estimates
 We check whether a probe is significantly differentially expressed between the two conditions
 
 ```{r}
+#| label: 05_examine_significance
 dat_estimates <- dat_estimates|>
   mutate(
     p_adj = p.adjust(p.value, method = "BH"),
@@ -462,6 +467,7 @@ dat_estimates <- dat_estimates|>
 ### Visualizing data
 
 ```{r}
+#| label: 05_volcano_plot
 volcano_plot <- ggplot(dat_estimates,
            aes(x = estimate, y = -log10(p_adj))) +
            geom_point(
@@ -479,13 +485,13 @@ volcano_plot <- ggplot(dat_estimates,
         ) +
       theme_minimal() +
       theme(legend.position = "none")
+volcano_plot
 ```
-
-The volcano plot of VSN-transformed expression values revealed statistically significant differential expression in both directions following multiple testing correction. An asymmetric distribution was observed, with a greater apparent concentration of highly significant probe sets exhibiting negative estimated expression differences. This suggests that lower expression in the comparison group may be more prevalent among the differentially expressed probe sets.
 
 ### Quantifying findings
 
 ```{r}
+#| label: 05_quantify
 dat_estimates |>
   summarise(
     total = n(),
@@ -502,7 +508,6 @@ dat_estimates |>
 
 ```{r}
 #| label: 05_save 
-# TODO: create the plot
 dir.create(here("results"), showWarnings = FALSE, recursive = TRUE)
 
 ggsave(
