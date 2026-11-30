@@ -251,7 +251,7 @@ p3 <- meanSdPlot(expr_vsn, plot = FALSE)$gg +
   ggtitle("After VSN") +
   theme(legend.position = "bottom")
 
-grid.arrange(p2, p3, ncol = 2)
+mean_sd_plot <- grid.arrange(p2, p3, ncol = 2)
 
 ```
 
