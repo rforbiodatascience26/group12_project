@@ -205,7 +205,7 @@ pca_fit |> augment(metadata_aug) |>
 
 ![](../results/figures/06_pca_scatter.png){fig-alt="PCA of samples coloured by tissue group" height="360px"}
 
-<<<<<<< HEAD
+
 ### Heatmap
 
 ![](../results/figures/06_heatmap_top_variable.png){fig-alt="Clustered heatmap of the 50 most variable probes" height="360px"}
@@ -240,13 +240,3 @@ pca_fit |> augment(metadata_aug) |>
 -   Modular R/Quarto pipeline (`01_load`–`06_analysis_2`) supports reproducible analysis.
 :::
 ::::::
-=======
-### Variance
-
-![](../results/figures/06_variance_plot.png){fig-alt="" height="360px"}
-:::
-::::
-::::::
-
-## Slide 10
->>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c

@@ -4,4 +4,6 @@
 .Ruserdata
 data/_raw
 data/
+.quarto/
+
 /.quarto/
