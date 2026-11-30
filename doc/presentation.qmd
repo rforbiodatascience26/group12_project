@@ -111,66 +111,45 @@ execute:
 
 ::::: columns
 ::: {.column width="50%"}
-![](../results/figures/sample_composition.png){width="85%"}
+![](../results/figures/boxplots_by_subgroup.png){width="100%" height="420px" style="object-fit: contain;"}
 :::
 
 ::: {.column width="50%"}
-![](../results/figures/characteristics_distribution.png){width="85%"}
+![](../results/figures/characteristics_distribution.png){width="100%" height="400px" style="object-fit: contain;"}
 :::
 :::::
 
-**Key finding:** The dataset contains 43 tumour and 7 normal breast samples, showing a substantial group imbalance.
-
-## Global Expression Distributions
-
-::::: columns
-::: {.column width="35%"}
-#### Group Summary
-
-| Tissue group  |   n | Mean of sample medians |
-|---------------|----:|-----------------------:|
-| Normal breast |   7 |                  63.21 |
-| Tumour        |  43 |                  64.00 |
-:::
-
-::: {.column width="45%"}
-![](../results/figures/boxplots_by_tissue_group.png){width="100%" style="transform: translateX(150px);"}
-:::
-:::::
-
-**Key finding:** Global expression distributions overlap between tumour and normal samples.
+**Key finding:** Global expression distributions overlap between tumour and normal samples. Most samples are tumours (43/50), with similar median expression levels across tissue groups but greater variability among tumour samples.
 
 ## Expression Value Distribution
 
 ::::: columns
-::: {.column width="45%"}
+::: {.column width="40%"}
 **Full distribution**
 
 ![](../results/figures/histogram_full.png){width="85%"}
 :::
 
-::: {.column width="55%"}
+::: {.column width="40%"}
 **Zoomed distribution**
 
-![](../results/figures/histogram_zoomed.png){width="75%"}
+![](../results/figures/histogram_zoomed.png){style="transform: translateX(100px);" width="90%"}
 :::
-:::::
 
-::: {style="font-size: 0.7em;"}
 **Key finding:** Expression values are strongly right-skewed, with most measurements concentrated at low values and a long upper tail.
-:::
+:::::
 
 ## ESR1 Expression Heterogeneity
 
 ::::: columns
-::: {.column width="70%"}
+::: {.column width="50%"}
 ![](../results/figures/boxplots_selected.png){width="85%"}
 :::
 
 ::: {.column width="30%"}
-### Key finding
+**Key finding:**
 
-ESR1 expression varies across samples and probe sets, highlighting expression heterogeneity.
+ESR1 expression varies across samples, with elevated signals in a subset of tumour samples, highlighting tumour heterogeneity. Different probe sets targeting ESR1 also show distinct expression patterns, emphasising the importance of interpreting microarray measurements at the probe-set level.
 :::
 :::::
 
@@ -179,99 +158,23 @@ ESR1 expression varies across samples and probe sets, highlighting expression he
 ::::: columns
 ::: {.column width="50%"}
 -   dChip-normalized data
--   Not log2() scaled
--   Mean–variance dependence
+-   Not log2() scaled / Mean–variance dependence
 
 VSN-transformation
 
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 100px
-# Extract only numerical expression columns
-expr <- dat_clean_aug |>
-  select(starts_with("GSM")) |>
-  as.matrix()
-# Fit VSN without additional sample-specific calibration
-vsn_fit <- vsn2(expr, calib = "none")
-
-# Transform expression values
-expr_vsn <- predict(vsn_fit, newdata = expr)
-
-# Reconstruct the wide-format dataset
-dat_clean_aug_vsn <- bind_cols(
-  dat_clean_aug |> select(-starts_with("GSM")),
-  as.data.frame(expr_vsn)
-)
-```
-
-\![\](results/figures/05_key_plot_1.png){fig-alt="Relationship between mean expression and standard deviation" width="80%"}
-
-Nest and group by probe
-
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 80px
-dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long |>
-  dplyr::filter(!is.na(probe_id)) |>
-  dplyr::group_by(probe_id) |>
-  tidyr::nest()
-```
+![](../results/figures/05_key_plot_1.png){width="100%" height="350px" style="object-fit: contain;"}
 :::
 
 ::: {.column width="50%"}
-Creating the model object
-
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 100px
-dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long_nested |>
-  ungroup() |>
-  mutate(
-    model_object = map(
-      data,
-      ~lm(expression ~ state, data = .x)
-    ),
-    model_object_tidy = map(
-      model_object,
-      ~tidy(.x, conf.int = TRUE, conf.level = 0.95)
-    )
-  )
-```
-
+::: {style="transform: translateY(100px);"}
 Volcano plot
 
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 80px
-
-volcano_plot <- ggplot(dat_estimates,
-           aes(x = estimate, y = -log10(p_adj))) +
-           geom_point(
-           aes(color = significant),
-          alpha = 0.5
-         ) +
-         labs(
-         title = "Volcano plot of VSN-transformed expression",
-         x = "Estimated difference in VSN-transformed expression",
-        y = "-log10(adjusted p-value)"
-        )+
-        scale_color_manual(
-        values = c("FALSE" = "#F8766D",
-                    "TRUE" = "#00BFC4")
-        ) +
-      theme_minimal() +
-      theme(legend.position = "none")
-
-
-
-```
-
-\![\](results/figures/05_key_plot_2.png){fig-alt="Volcano plot" width="80%"}
+![](../results/figures/05_key_plot_2.png){width="100%" height="400px" style="object-fit: contain;"}
 :::
+<<<<<<< HEAD
+=======
+:::
+>>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 :::::
 
 ## PCA: from expression matrix to sample map {.smaller}
@@ -302,6 +205,7 @@ pca_fit |> augment(metadata_aug) |>
 
 ![](../results/figures/06_pca_scatter.png){fig-alt="PCA of samples coloured by tissue group" height="360px"}
 
+<<<<<<< HEAD
 ### Heatmap
 
 ![](../results/figures/06_heatmap_top_variable.png){fig-alt="Clustered heatmap of the 50 most variable probes" height="360px"}
@@ -336,3 +240,13 @@ pca_fit |> augment(metadata_aug) |>
 -   Modular R/Quarto pipeline (`01_load`–`06_analysis_2`) supports reproducible analysis.
 :::
 ::::::
+=======
+### Variance
+
+![](../results/figures/06_variance_plot.png){fig-alt="" height="360px"}
+:::
+::::
+::::::
+
+## Slide 10
+>>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c

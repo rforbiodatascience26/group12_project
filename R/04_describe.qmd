@@ -168,6 +168,41 @@ g3<-ggplot(expr_long,aes(
 g3
 ```
 
+```{r}
+expr_sum_subgroups <- expr_sum |>
+  left_join(
+    metadata_aug |> select(sample_id, characteristic_1),
+    by = "sample_id"
+  )
+
+g7_subgroups <- ggplot(
+  expr_sum_subgroups,
+  aes(
+    x = characteristic_1,
+    y = median_expression,
+    fill = characteristic_1
+  )
+) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.1, alpha = 0.6, size = 2) +
+  labs(
+    title = "Median expression by sample subgroup",
+    subtitle = "Each point represents one sample",
+    x = "Sample subgroup",
+    y = "dChip median expression signal"
+  ) +
+  theme_classic(base_size = 14) +
+  theme(legend.position = "none")
+
+g7_subgroups
+
+ggsave(
+  here("results", "figures", "boxplots_by_subgroup.png"),
+  plot = g7_subgroups,
+  width = 7, height = 7, dpi = 300
+)
+```
+
 The per-sample boxplots show broadly similar median expression levels and interquartile ranges across the 50 samples. No major systematic differences in the overall distributions are visually apparent between tumour and normal breast samples. Outlier points were hidden and the displayed y-axis range was restricted to improve the visibility of the central distributions.
 
 **Boxplot note:** Outlier points are not displayed, and the y-axis is restricted to −200 to 500 for visualization purposes. All observations were retained when calculating the boxplot statistics.

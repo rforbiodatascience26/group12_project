@@ -514,65 +514,32 @@
 <h2>Dataset Composition</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><img data-src="../results/figures/sample_composition.png" style="width:85.0%"></p>
+<p><img data-src="../results/figures/boxplots_by_subgroup.png" style="object-fit: contain;;width:100.0%" height="420"></p>
 </div><div class="column" style="width:50%;">
-<p><img data-src="../results/figures/characteristics_distribution.png" style="width:85.0%"></p>
+<p><img data-src="../results/figures/characteristics_distribution.png" style="object-fit: contain;;width:100.0%" height="400"></p>
 </div></div>
-<p><strong>Key finding:</strong> The dataset contains 43 tumour and 7 normal breast samples, showing a substantial group imbalance.</p>
-</section>
-<section id="global-expression-distributions" class="slide level2">
-<h2>Global Expression Distributions</h2>
-<div class="columns">
-<div class="column" style="width:35%;">
-<h4 id="group-summary">Group Summary</h4>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Tissue group</th>
-<th style="text-align: right;">n</th>
-<th style="text-align: right;">Mean of sample medians</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Normal breast</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">63.21</td>
-</tr>
-<tr class="even">
-<td>Tumour</td>
-<td style="text-align: right;">43</td>
-<td style="text-align: right;">64.00</td>
-</tr>
-</tbody>
-</table>
-</div><div class="column" style="width:45%;">
-<p><img data-src="../results/figures/boxplots_by_tissue_group.png" style="transform: translateX(150px);;width:100.0%"></p>
-</div></div>
-<p><strong>Key finding:</strong> Global expression distributions overlap between tumour and normal samples.</p>
+<p><strong>Key finding:</strong> Global expression distributions overlap between tumour and normal samples. Most samples are tumours (43/50), with similar median expression levels across tissue groups but greater variability among tumour samples.</p>
 </section>
 <section id="expression-value-distribution" class="slide level2">
 <h2>Expression Value Distribution</h2>
 <div class="columns">
-<div class="column" style="width:45%;">
+<div class="column" style="width:40%;">
 <p><strong>Full distribution</strong></p>
 <p><img data-src="../results/figures/histogram_full.png" style="width:85.0%"></p>
-</div><div class="column" style="width:55%;">
+</div><div class="column" style="width:40%;">
 <p><strong>Zoomed distribution</strong></p>
-<p><img data-src="../results/figures/histogram_zoomed.png" style="width:75.0%"></p>
-</div></div>
-<div style="font-size: 0.7em;">
-<p><strong>Key finding:</strong> Expression values are strongly right-skewed, with most measurements concentrated at low values and a long upper tail.</p>
+<p><img data-src="../results/figures/histogram_zoomed.png" style="transform: translateX(100px);;width:90.0%"></p>
+</div><p><strong>Key finding:</strong> Expression values are strongly right-skewed, with most measurements concentrated at low values and a long upper tail.</p>
 </div>
 </section>
 <section id="esr1-expression-heterogeneity" class="slide level2">
 <h2>ESR1 Expression Heterogeneity</h2>
 <div class="columns">
-<div class="column" style="width:70%;">
+<div class="column" style="width:50%;">
 <p><img data-src="../results/figures/boxplots_selected.png" style="width:85.0%"></p>
 </div><div class="column" style="width:30%;">
-<h3 id="key-finding">Key finding</h3>
-<p>ESR1 expression varies across samples and probe sets, highlighting expression heterogeneity.</p>
+<p><strong>Key finding:</strong></p>
+<p>ESR1 expression varies across samples, with elevated signals in a subset of tumour samples, highlighting tumour heterogeneity. Different probe sets targeting ESR1 also show distinct expression patterns, emphasising the importance of interpreting microarray measurements at the probe-set level.</p>
 </div></div>
 </section>
 <section id="differential-expression-analysis---linear-models" class="slide level2">
@@ -581,10 +548,10 @@
 <div class="column" style="width:50%;">
 <ul>
 <li>dChip-normalized data</li>
-<li>Not log2() scaled</li>
-<li>Mean–variance dependence</li>
+<li>Not log2() scaled / Mean–variance dependence</li>
 </ul>
 <p>VSN-transformation</p>
+<<<<<<< HEAD
 <div class="cell" data-code-block-height="100px">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r code-overflow-scroll number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="co"># Extract only numerical expression columns</span></span>
 <span id="cb1-2"><a href=""></a>expr <span class="ot">&lt;-</span> dat_clean_aug <span class="sc">|&gt;</span></span>
@@ -610,71 +577,54 @@
 <span id="cb2-3"><a href=""></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(probe_id) <span class="sc">|&gt;</span></span>
 <span id="cb2-4"><a href=""></a>  tidyr<span class="sc">::</span><span class="fu">nest</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+=======
+<p><img data-src="../results/figures/05_key_plot_1.png" style="object-fit: contain;;width:100.0%" height="350"></p>
+>>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 </div><div class="column" style="width:50%;">
-<p>Creating the model object</p>
-<div class="cell" data-code-block-height="100px">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r code-overflow-scroll number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>dat_clean_aug_vsn_long_nested <span class="ot">&lt;-</span> dat_clean_aug_vsn_long_nested <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href=""></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href=""></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-4"><a href=""></a>    <span class="at">model_object =</span> <span class="fu">map</span>(</span>
-<span id="cb3-5"><a href=""></a>      data,</span>
-<span id="cb3-6"><a href=""></a>      <span class="sc">~</span><span class="fu">lm</span>(expression <span class="sc">~</span> state, <span class="at">data =</span> .x)</span>
-<span id="cb3-7"><a href=""></a>    ),</span>
-<span id="cb3-8"><a href=""></a>    <span class="at">model_object_tidy =</span> <span class="fu">map</span>(</span>
-<span id="cb3-9"><a href=""></a>      model_object,</span>
-<span id="cb3-10"><a href=""></a>      <span class="sc">~</span><span class="fu">tidy</span>(.x, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span>
-<span id="cb3-11"><a href=""></a>    )</span>
-<span id="cb3-12"><a href=""></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
+<div style="transform: translateY(100px);">
 <p>Volcano plot</p>
-<div class="cell" data-code-block-height="80px">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r code-overflow-scroll number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a>volcano_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dat_estimates,</span>
-<span id="cb4-2"><a href=""></a>           <span class="fu">aes</span>(<span class="at">x =</span> estimate, <span class="at">y =</span> <span class="sc">-</span><span class="fu">log10</span>(p_adj))) <span class="sc">+</span></span>
-<span id="cb4-3"><a href=""></a>           <span class="fu">geom_point</span>(</span>
-<span id="cb4-4"><a href=""></a>           <span class="fu">aes</span>(<span class="at">color =</span> significant),</span>
-<span id="cb4-5"><a href=""></a>          <span class="at">alpha =</span> <span class="fl">0.5</span></span>
-<span id="cb4-6"><a href=""></a>         ) <span class="sc">+</span></span>
-<span id="cb4-7"><a href=""></a>         <span class="fu">labs</span>(</span>
-<span id="cb4-8"><a href=""></a>         <span class="at">title =</span> <span class="st">"Volcano plot of VSN-transformed expression"</span>,</span>
-<span id="cb4-9"><a href=""></a>         <span class="at">x =</span> <span class="st">"Estimated difference in VSN-transformed expression"</span>,</span>
-<span id="cb4-10"><a href=""></a>        <span class="at">y =</span> <span class="st">"-log10(adjusted p-value)"</span></span>
-<span id="cb4-11"><a href=""></a>        )<span class="sc">+</span></span>
-<span id="cb4-12"><a href=""></a>        <span class="fu">scale_color_manual</span>(</span>
-<span id="cb4-13"><a href=""></a>        <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"#F8766D"</span>,</span>
-<span id="cb4-14"><a href=""></a>                    <span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"#00BFC4"</span>)</span>
-<span id="cb4-15"><a href=""></a>        ) <span class="sc">+</span></span>
-<span id="cb4-16"><a href=""></a>      <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb4-17"><a href=""></a>      <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><img data-src="../results/figures/05_key_plot_2.png" style="object-fit: contain;;width:100.0%" height="400"></p>
 </div>
+<<<<<<< HEAD
 <p>![](results/figures/05_key_plot_2.png){fig-alt=“Volcano plot” width=“80%”}</p>
+=======
+>>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 </div></div>
 </section>
 <section id="pca-from-expression-matrix-to-sample-map" class="slide level2 smaller">
 <h2>PCA: from expression matrix to sample map</h2>
 <div class="columns">
 <div class="column" style="width:58%;">
-<div class="sourceCode" id="cb5" data-code-line-numbers="|1-3|5-6|8|10-12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a>pca_input <span class="ot">&lt;-</span> <span class="fu">t</span>(expr_vsn)          <span class="co"># samples x probes</span></span>
-<span id="cb5-2"><a href=""></a>keep <span class="ot">&lt;-</span> <span class="fu">apply</span>(pca_input, <span class="dv">2</span>, var) <span class="sc">&gt;</span> <span class="dv">0</span></span>
-<span id="cb5-3"><a href=""></a>pca_input <span class="ot">&lt;-</span> pca_input[, keep]    <span class="co"># drop constant probes</span></span>
-<span id="cb5-4"><a href=""></a></span>
-<span id="cb5-5"><a href=""></a>top_probes <span class="ot">&lt;-</span> <span class="fu">apply</span>(pca_input, <span class="dv">2</span>, var) <span class="sc">|&gt;</span></span>
-<span id="cb5-6"><a href=""></a>  <span class="fu">sort</span>(<span class="at">decreasing =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">5000</span>) <span class="sc">|&gt;</span> <span class="fu">names</span>()</span>
-<span id="cb5-7"><a href=""></a></span>
-<span id="cb5-8"><a href=""></a>pca_fit <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(pca_input[, top_probes], <span class="at">scale =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-9"><a href=""></a></span>
-<span id="cb5-10"><a href=""></a>pca_fit <span class="sc">|&gt;</span> <span class="fu">augment</span>(metadata_aug) <span class="sc">|&gt;</span></span>
-<span id="cb5-11"><a href=""></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(.fittedPC1, .fittedPC2, <span class="at">color =</span> tissue_group)) <span class="sc">+</span></span>
-<span id="cb5-12"><a href=""></a>  <span class="fu">geom_point</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb1" data-code-line-numbers="|1-3|5-6|8|10-12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>pca_input <span class="ot">&lt;-</span> <span class="fu">t</span>(expr_vsn)          <span class="co"># samples x probes</span></span>
+<span id="cb1-2"><a href=""></a>keep <span class="ot">&lt;-</span> <span class="fu">apply</span>(pca_input, <span class="dv">2</span>, var) <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb1-3"><a href=""></a>pca_input <span class="ot">&lt;-</span> pca_input[, keep]    <span class="co"># drop constant probes</span></span>
+<span id="cb1-4"><a href=""></a></span>
+<span id="cb1-5"><a href=""></a>top_probes <span class="ot">&lt;-</span> <span class="fu">apply</span>(pca_input, <span class="dv">2</span>, var) <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href=""></a>  <span class="fu">sort</span>(<span class="at">decreasing =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">5000</span>) <span class="sc">|&gt;</span> <span class="fu">names</span>()</span>
+<span id="cb1-7"><a href=""></a></span>
+<span id="cb1-8"><a href=""></a>pca_fit <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(pca_input[, top_probes], <span class="at">scale =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-9"><a href=""></a></span>
+<span id="cb1-10"><a href=""></a>pca_fit <span class="sc">|&gt;</span> <span class="fu">augment</span>(metadata_aug) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a href=""></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(.fittedPC1, .fittedPC2, <span class="at">color =</span> tissue_group)) <span class="sc">+</span></span>
+<span id="cb1-12"><a href=""></a>  <span class="fu">geom_point</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><strong>Key finding:</strong> PC1 and PC2 explain 28% of the variance, and normal breast samples form a distinct cluster (exploratory, only 7 normal samples).</p>
 </div><div class="column" style="width:42%;">
 <div class="panel-tabset">
+<<<<<<< HEAD
 <ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">PCA</a></li><li><a href="#tabset-1-2">Heatmap</a></li></ul>
+=======
+<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">PCA</a></li><li><a href="#tabset-1-2">Variance</a></li></ul>
+>>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 <div class="tab-content">
 <div id="tabset-1-1">
 <p><img data-src="../results/figures/06_pca_scatter.png" alt="PCA of samples coloured by tissue group" height="360"></p>
 </div>
 <div id="tabset-1-2">
+<<<<<<< HEAD
 <p><img data-src="../results/figures/06_heatmap_top_variable.png" alt="Clustered heatmap of the 50 most variable probes" height="360"></p>
+=======
+<p><img data-src="../results/figures/06_variance_plot.png" alt="" height="360"></p>
+>>>>>>> 3da53cc31742bd87304ad9c096a48e26927a053c
 </div>
 </div>
 </div>
@@ -921,44 +871,6 @@
         ]
       });
     </script>
-    
-    <script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
-    </script>
-
     <script id="quarto-html-after-body" type="application/javascript">
     window.document.addEventListener("DOMContentLoaded", function (event) {
       const toggleBodyColorMode = (bsSheetEl) => {
