@@ -2,8 +2,8 @@
 
 | Name                    | Student ID | GitHub username |
 |-------------------------|------------|-----------------|
-| Ricsi (Member 1)        | s263490  | s263490      |
-| Daniel (Member 2)       | s263515  | s263515dtu      |
+| Ricsi (Member 1)        | s263490    | s263490         |
+| Daniel (Member 2)       | s263515    | s263515dtu      |
 | Konstantinos (Member 3) | s263498    | DizzyForest     |
 | Sasa (Member 4)         | s263479    | b-sasa          |
 | Marie (Member 5)        | s260367    | mariekvl        |
@@ -22,9 +22,9 @@ Research question: which expression probes differ between breast tumour samples 
 
 Data are **not** stored on GitHub. To reproduce the project:
 
-1. Dataset: GEO accession [GSE7904](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7904).
-2. The `01_load.qmd` script automatically downloads the GEO Series Matrix file to `data/_raw/` if it is not already present.
-3. The original downloaded file is preserved and should not be manually modified.
+1.  Dataset: GEO accession [GSE7904](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7904).
+2.  The `01_load.qmd` script automatically downloads the GEO Series Matrix file to `data/_raw/` if it is not already present.
+3.  The original downloaded file is preserved and should not be manually modified.
 
 ## Data Loading (`01_load.qmd`)
 
@@ -32,12 +32,12 @@ The first step of the analysis workflow is implemented in `R/01_load.qmd`. It re
 
 ### Input data
 
-- **GEO accession:** GSE7904
-- **Organism:** *Homo sapiens*
-- **Platform:** GPL570 — Affymetrix Human Genome U133 Plus 2.0 Array
-- **Original samples:** 62
-- **Probe sets:** 54,675
-- **Input file:** `data/_raw/GSE7904_series_matrix.txt.gz`
+-   **GEO accession:** GSE7904
+-   **Organism:** *Homo sapiens*
+-   **Platform:** GPL570 — Affymetrix Human Genome U133 Plus 2.0 Array
+-   **Original samples:** 62
+-   **Probe sets:** 54,675
+-   **Input file:** `data/_raw/GSE7904_series_matrix.txt.gz`
 
 The script automatically downloads the compressed GEO Series Matrix file if it is not already present. It preserves the original file and creates the required data directories automatically.
 
@@ -45,32 +45,32 @@ The script automatically downloads the compressed GEO Series Matrix file if it i
 
 The loading workflow:
 
-1. Reads the compressed Series Matrix file line by line. `gzfile()` and `readLines()` are used for this source-file inspection.
-2. Extracts sample identifiers, titles, source descriptions, and sample characteristics from the GEO metadata.
-3. Uses a reusable metadata-extraction function and `purrr::map()` to process the repeated sample-characteristics records. The resulting columns are named with `stringr::str_c()` and added to the metadata tibble with `dplyr::bind_cols()`.
-4. Locates the expression table using the Series Matrix boundary markers and imports the tab-delimited data with `readr::read_tsv()`.
-5. Assigns biological tissue groups using `dplyr::mutate()` and `dplyr::case_when()`.
-6. Inspects dataset dimensions, sample composition, expression-value statistics, missing values, and duplicated probe identifiers.
+1.  Reads the compressed Series Matrix file line by line. `gzfile()` and `readLines()` are used for this source-file inspection.
+2.  Extracts sample identifiers, titles, source descriptions, and sample characteristics from the GEO metadata.
+3.  Uses a reusable metadata-extraction function and `purrr::map()` to process the repeated sample-characteristics records. The resulting columns are named with `stringr::str_c()` and added to the metadata tibble with `dplyr::bind_cols()`.
+4.  Locates the expression table using the Series Matrix boundary markers and imports the tab-delimited data with `readr::read_tsv()`.
+5.  Assigns biological tissue groups using `dplyr::mutate()` and `dplyr::case_when()`.
+6.  Inspects dataset dimensions, sample composition, expression-value statistics, missing values, and duplicated probe identifiers.
 
 The code uses tidyverse functions where they provide suitable tools for string handling, iteration, data import, and data manipulation. Base-R functions are retained where they are appropriate for tasks such as opening a compressed text connection, reading its lines, checking files, and validating objects.
 
 ### Biological sample groups
 
-| Original GEO category | Assigned group | Number of samples |
-|---|---|---:|
-| Basal | Tumour | 18 |
-| non-BLC | Tumour | 21 |
-| BRCA1 | Tumour | 4 |
-| NB | Normal breast | 7 |
-| NO | Normal organelle | 12 |
-| **Total** | | **62** |
+| Original GEO category | Assigned group   | Number of samples |
+|-----------------------|------------------|------------------:|
+| Basal                 | Tumour           |                18 |
+| non-BLC               | Tumour           |                21 |
+| BRCA1                 | Tumour           |                 4 |
+| NB                    | Normal breast    |                 7 |
+| NO                    | Normal organelle |                12 |
+| **Total**             |                  |            **62** |
 
 The three tumour-related categories are assigned to one `Tumour` group. `Normal breast` and `Normal organelle` remain separate in the metadata. The primary downstream comparison focuses on tumour versus normal breast samples.
 
 ### Output files
 
 | File | Description |
-|---|---|
+|------------------------------------|------------------------------------|
 | `data/01_dat_load.tsv` | Expression measurements, with one row per probe set and one column per sample, plus the `ID_REF` identifier column. |
 | `data/01_sample_metadata.tsv` | Sample-level metadata, including GEO characteristics and assigned tissue groups. |
 
@@ -78,12 +78,12 @@ The three tumour-related categories are assigned to one `Tumour` group. `Normal 
 
 The script performs checks to assess:
 
-- Successful download and a non-empty input file.
-- Expression matrix and metadata dimensions.
-- Correspondence between expression sample identifiers and metadata identifiers, in both directions.
-- The number of duplicated probe identifiers.
-- The number of missing expression measurements.
-- Successful export and preservation of output dimensions and sample ordering.
+-   Successful download and a non-empty input file.
+-   Expression matrix and metadata dimensions.
+-   Correspondence between expression sample identifiers and metadata identifiers, in both directions.
+-   The number of duplicated probe identifiers.
+-   The number of missing expression measurements.
+-   Successful export and preservation of output dimensions and sample ordering.
 
 The duplicate-identifier and missing-value checks report their counts for inspection. The final validation uses `stopifnot()` to check that the saved files retain the original dimensions and that the expression-matrix sample columns are in the same order as the metadata sample identifiers.
 
@@ -104,11 +104,10 @@ The `data/` directory is ignored by Git, so the generated data files are not sto
 2.  Install the required packages:
 
     ``` r
-    install.packages(c("tidyverse", "here", "broom", "quarto", "ragg", "tidyr", "ggplot2", "ggrepel", "dplyr", "vsn", "gridExtra"))
-    # <add Bioconductor or other packages as they are used>
+    install.packages(c("tidyverse", "here", "broom", "quarto", "ragg", "tidyr", "ggplot2", "ggrepel", "dplyr", "vsn", "gridExtra", "cowplot", "GEOquery", "pheatmap"))
     ```
 
-3. Run the workflow. Required data directories are created automatically, and the GEO dataset is downloaded if necessary.
+3.  Run the workflow. Required data directories are created automatically, and the GEO dataset is downloaded if necessary.
 
 4.  Retrieve the raw data as described above.
 
@@ -134,7 +133,7 @@ R/
   04_describe.qmd     descriptive statistics and plots
   05_analysis_1.qmd   differential expression (tumour vs normal)
   06_analysis_2.qmd   PCA / clustering
-  99_proj_func.<R or qmd>   shared helper functions
+  99_proj_func.R   shared helper functions
 results/              HTML output and key plots
 doc/                  presentation.qmd and presentation.html
 ```
@@ -164,10 +163,10 @@ All members are responsible for all parts of the project.
 
 Generative AI tools were used as supporting tools during the development of this project. In particular, ChatGPT (OpenAI) was used to:
 
-- Explain R programming concepts, functions, and methods relevant to the data-processing and analysis workflow.
-- Support code review, debugging, and troubleshooting of R and Quarto scripts.
-- Assist with understanding bioinformatics concepts and the methodological choices made during the analysis.
-- Support the preparation and editing of project documentation, including README sections and presentation materials.
+-   Explain R programming concepts, functions, and methods relevant to the data-processing and analysis workflow.
+-   Support code review, debugging, and troubleshooting of R and Quarto scripts.
+-   Assist with understanding bioinformatics concepts and the methodological choices made during the analysis.
+-   Support the preparation and editing of project documentation, including README sections and presentation materials.
 
 AI-generated suggestions and explanations were critically reviewed by the project members. Code was checked and tested within the project workflow, and scientific and methodological decisions were made and evaluated by the students.
 
