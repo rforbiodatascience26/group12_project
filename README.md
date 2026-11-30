@@ -3,7 +3,7 @@
 | Name                    | Student ID | GitHub username |
 |-------------------------|------------|-----------------|
 | Ricsi (Member 1)        | s263490  | s263490      |
-| Daniel (Member 2)       | <sXXXXXX>  | <username>      |
+| Daniel (Member 2)       | s263515  | s263515dtu      |
 | Konstantinos (Member 3) | s263498    | DizzyForest     |
 | Sasa (Member 4)         | s263479    | b-sasa          |
 | Marie (Member 5)        | s260367    | mariekvl        |
@@ -18,8 +18,6 @@
 
 Research question: which expression probes differ between breast tumour samples and normal breast tissue in GSE7904, and do overall expression profiles separate the two groups?
 
-Short summary: \<2-3 sentences on data, methods and main finding. Fill in at the end.\>
-
 ## Data Retrieval
 
 Data are **not** stored on GitHub. To reproduce the project:
@@ -30,7 +28,7 @@ Data are **not** stored on GitHub. To reproduce the project:
 
 ## Data Loading (`01_load.qmd`)
 
-The first step of the analysis workflow is implemented in `R/01_load.qmd`, which retrieves the GSE7904 dataset from NCBI GEO, extracts the expression measurements and sample metadata, performs initial validation, and exports the structured data for downstream analysis.
+The first step of the analysis workflow is implemented in `R/01_load.qmd`. It retrieves the GSE7904 dataset from NCBI GEO, extracts the expression measurements and sample metadata, performs initial validation, and exports the structured data for downstream analysis.
 
 ### Input data
 
@@ -47,12 +45,14 @@ The script automatically downloads the compressed GEO Series Matrix file if it i
 
 The loading workflow:
 
-1. Reads the compressed Series Matrix file using `gzfile()` and `readLines()`.
+1. Reads the compressed Series Matrix file line by line. `gzfile()` and `readLines()` are used for this source-file inspection.
 2. Extracts sample identifiers, titles, source descriptions, and sample characteristics from the GEO metadata.
-3. Uses a reusable extraction function and `lapply()` to process multiple metadata fields.
-4. Locates the expression table using the Series Matrix boundary markers and imports it with `read.delim()`.
-5. Assigns biological tissue groups using `dplyr::mutate()` and `case_when()`.
+3. Uses a reusable metadata-extraction function and `purrr::map()` to process the repeated sample-characteristics records. The resulting columns are named with `stringr::str_c()` and added to the metadata tibble with `dplyr::bind_cols()`.
+4. Locates the expression table using the Series Matrix boundary markers and imports the tab-delimited data with `readr::read_tsv()`.
+5. Assigns biological tissue groups using `dplyr::mutate()` and `dplyr::case_when()`.
 6. Inspects dataset dimensions, sample composition, expression-value statistics, missing values, and duplicated probe identifiers.
+
+The code uses tidyverse functions where they provide suitable tools for string handling, iteration, data import, and data manipulation. Base-R functions are retained where they are appropriate for tasks such as opening a compressed text connection, reading its lines, checking files, and validating objects.
 
 ### Biological sample groups
 
@@ -76,16 +76,18 @@ The three tumour-related categories are assigned to one `Tumour` group. `Normal 
 
 ### Validation and reproducibility
 
-The script performs checks to verify:
+The script performs checks to assess:
 
-- Successful download and non-empty input file.
-- Expected expression matrix and metadata dimensions.
-- Correspondence between expression sample identifiers and metadata identifiers.
-- Duplicate probe identifiers.
-- Missing expression measurements.
+- Successful download and a non-empty input file.
+- Expression matrix and metadata dimensions.
+- Correspondence between expression sample identifiers and metadata identifiers, in both directions.
+- The number of duplicated probe identifiers.
+- The number of missing expression measurements.
 - Successful export and preservation of output dimensions and sample ordering.
 
-An MD5 checksum is also calculated for the downloaded input file.
+The duplicate-identifier and missing-value checks report their counts for inspection. The final validation uses `stopifnot()` to check that the saved files retain the original dimensions and that the expression-matrix sample columns are in the same order as the metadata sample identifiers.
+
+An MD5 checksum is also calculated for the downloaded input file as a record of file provenance; it is not compared with an independently supplied reference checksum.
 
 ### Scope and limitations
 
@@ -172,7 +174,3 @@ AI-generated suggestions and explanations were critically reviewed by the projec
 The project members take full responsibility for the final code, analyses, interpretations, documentation, and conclusions. Generative AI was used as an assistance tool and not as a substitute for understanding or validating the work.
 
 **AI tool reference:** OpenAI. ChatGPT. https://chatgpt.com/ (accessed during project preparation, November 2026).
-
-## Data Dictionary and Notes
-
-\<Link or short summary of the cleaned-data format from Member 2: column names, types, group definitions, excluded samples and why.\>
