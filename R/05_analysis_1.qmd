@@ -6,17 +6,17 @@ Primary tumour-versus-normal differential-expression analysis.
 
 ## Input / Output
 
-+------------+-----------------------------------+
-|            | File                              |
-+============+===================================+
-| **Reads**  | `data/03_sample_metadata_aug.rds` |
-|            |                                   |
-|            | `data/02_dat_clean.tsv`           |
-+------------+-----------------------------------+
-| **Writes** | `05_key_plot_1.png`               |
-|            |                                   |
-|            | `05_key_plot_2.png`               |
-+------------+-----------------------------------+
++--------------+-----------------------------------+
+|              | File                              |
++==============+===================================+
+| **Reads**    | `data/03_sample_metadata_aug.rds` |
+|              |                                   |
+|              | `data/02_dat_clean.tsv`           |
++--------------+-----------------------------------+
+| **Writes**   | `05_key_plot_1.png`               |
+|              |                                   |
+|              | `05_key_plot_2.png`               |
++--------------+-----------------------------------+
 
 ## Setup
 
@@ -320,18 +320,6 @@ Distribution of expressions
 
 ```{r}
 #| label: 05_distribution_vsn
-p4 <- ggplot(dat_clean_aug_vsn_long,aes(x=expression))+
-  geom_histogram(bins = 50) +
-  theme_minimal() +
-  labs(
-    title = "Distribution of VSN-transformed expression",
-    x = "Expression",
-    y = "Frequency"
-  )
-p4
-```
-
-```{r}
 p4 <- ggplot(dat_clean_aug_vsn_long,aes(x=expression))+
   geom_histogram(bins = 50) +
   theme_minimal() +
