@@ -83,13 +83,15 @@ ESR1 expression varies across samples and probe sets, highlighting expression he
 :::
 :::::
 
-## Differential expression analysis - Linear models
+## Differential expression analysis - Linear models {.smaller}
 
-::::: columns
-::: {.column width="50%"}
+:::::: columns
+:::: {.column width="50%"}
+::: {style="font-size: 0.7em; line-height: 1.1;"}
 -   dChip-normalized data
 -   Not log2() scaled
 -   Mean–variance dependence
+:::
 
 VSN-transformation
 
@@ -115,7 +117,7 @@ dat_clean_aug_vsn <- bind_cols(
 )
 ```
 
-\![\](results/figures/05_key_plot_1.png){fig-alt="Relationship between mean expression and standard deviation" width="80%"}
+\![\](results/figures/05_key_plot_1.png){fig-alt="Relationship between mean expression and standard deviation" height="180px"}
 
 Nest and group by probe
 
@@ -129,7 +131,7 @@ dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long |>
   dplyr::group_by(probe_id) |>
   tidyr::nest()
 ```
-:::
+::::
 
 ::: {.column width="50%"}
 Creating the model object
@@ -183,9 +185,9 @@ volcano_plot <- ggplot(dat_estimates,
 
 ```
 
-\![\](results/figures/05_key_plot_2.png){fig-alt="Volcano plot" width="80%"}
+\![\](results/figures/05_key_plot_2.png){fig-alt="Volcano plot" height="250px"}
 :::
-:::::
+::::::
 
 ## Slide 9
 
