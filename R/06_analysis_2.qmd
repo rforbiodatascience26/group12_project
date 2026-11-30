@@ -2,43 +2,222 @@
 
 ## Purpose
 
-Secondary exploratory analysis such as PCA and sample clustering.
+Secondary, exploratory analysis of overall expression patterns in GSE7904: principal component analysis (PCA) of the samples and hierarchical clustering of the most variable probes. The aim is to see whether broad expression profiles separate the tissue groups. This analysis is exploratory and does not test any hypothesis.
 
 ## Input / Output
 
-|            | File                  |
-|------------|-----------------------|
-| **Reads**  | `data/03_dat_aug.tsv` |
-| **Writes** | `06_key_plot_3.png`   |
+|   | File |
+|----|----|
+| **Reads** | `data/02_dat_clean.tsv`, `data/03_sample_metadata_aug.rds` |
+| **Writes** | `results/figures/06_pca_overview.png`, `results/figures/06_heatmap_top_variable.png`, `results/tables/06_pca_variance.tsv` |
 
 ## Setup
 
 ```{r}
-#| label: 06_setup 
-#| message: false  
-library(tidyverse)  
-library(here)  
+#| label: 06_setup
+#| message: false
+
+options(bitmapType = "cairo")
+library(tidyverse)
+library(here)
+library(broom)
+library(GEOquery)
+library(vsn)       # Bioconductor, same package as in Analysis 1
+library(cowplot)   # plot themes and plot_grid()
+library(ggrepel)   # non-overlapping labels
+library(pheatmap)  # heatmap with clustering
 source(here("R", "99_proj_func.R"))
+
+
+# Analysis settings (change here, everything below follows)
+n_top  <- 5000   # most variable probes kept for PCA
+n_heat <- 50     # most variable probes shown in the heatmap
 ```
 
 ## Load data
 
 ```{r}
-#| label: 06_load-data  
-# TODO: replace with the real loading code  
-# dat_aug <- read_tsv(here("data", "03_dat_aug.tsv"))
+#| label: 06_load-data
+#| message: false
+
+dat_clean    <- read_tsv(here("data", "02_dat_clean.tsv"))
+metadata_aug <- read_rds(here("data", "03_sample_metadata_aug.rds"))
 ```
 
-## Initial checks
+## Prepare expression matrix
+
+Expression values are kept as a probes x samples matrix. The columns are put in the same order as the sample metadata, so the two tables can be matched row by row later.
 
 ```{r}
-#| label: 06_checks  
-# TODO: dimensions, column types, missing values, sample IDs
+#| label: 06_checks
+
+expr <- dat_clean |>
+  select(all_of(metadata_aug$sample_id)) |>   # same column order as the metadata
+  as.matrix()
+rownames(expr) <- dat_clean$probe_id
+
+stopifnot(
+  ncol(expr) == nrow(metadata_aug),
+  sum(is.na(expr)) == 0
+)
 ```
 
-## Save output
+## Variance-stabilising transformation
+
+The raw dChip signals are strongly skewed and contain negative values, so they cannot simply be log2-transformed. The same VSN transformation as in Analysis 1 is applied (see `vsn_transform()` in `R/99_proj_func.R`), so both analyses work on identical data.
 
 ```{r}
-#| label: 06_save  
-# TODO: create the plot
+#| label: 06_vsn
+
+expr_vsn <- vsn_transform(expr)
+```
+
+## Prepare the PCA input
+
+PCA needs one row per sample and one column per variable, so the matrix is transposed. Probes with zero variance are removed (they cannot be scaled), and only the `r n_top` most variable probes are kept so that noisy, low-variance probes do not dominate the components. The selection ignores the tissue labels.
+
+```{r}
+#| label: 06_prepare_input
+
+pca_input <- t(expr_vsn)                                   # samples x probes
+pca_input <- pca_input[, apply(pca_input, 2, var) > 0]     # drop constant probes
+
+top_probes <- apply(pca_input, 2, var) |>
+  sort(decreasing = TRUE) |>
+  head(n_top) |>
+  names()
+pca_input <- pca_input[, top_probes]                       # columns now sorted by variance
+
+# Row order must match the metadata for augment() to attach it correctly
+stopifnot(identical(rownames(pca_input), as.character(metadata_aug$sample_id)))
+
+pca_fit <- prcomp(pca_input, scale = TRUE)
+```
+
+```{r}
+#| label: 06_group_sizes
+
+metadata_aug |>
+  count(tissue_group, name = "samples") |>
+  knitr::kable(caption = "Samples per tissue group")
+```
+
+## Samples in PC coordinates
+
+```{r}
+#| label: 06_samples
+
+pc_scatter <- pca_fit |>
+  augment(metadata_aug) |>                  # adds .fittedPC1, .fittedPC2, ...
+  ggplot(aes(.fittedPC1, .fittedPC2, color = tissue_group, shape = characteristic_1)) +
+  geom_point(size = 2.5) +
+  labs(x = "PC1", y = "PC2", color = "Tissue group", shape = "Subtype") +
+  theme_half_open(12) +
+  background_grid()
+pc_scatter
+```
+
+## Variance explained
+
+```{r}
+#| label: 06_variance
+
+pca_variance <- pca_fit |> tidy(matrix = "eigenvalues")
+
+variance_plot <- pca_variance |>
+  filter(PC <= 10) |>
+  ggplot(aes(PC, percent)) +
+  geom_col(fill = "#56B4E9", alpha = 0.8) +
+  scale_x_continuous(breaks = 1:10) +
+  scale_y_continuous(labels = scales::percent_format(),
+                     expand = expansion(mult = c(0, 0.01))) +
+  labs(x = "Principal component", y = "Variance explained") +
+  theme_minimal_hgrid(12)
+variance_plot
+
+# Values used in the text below
+pc1_pct <- scales::percent(pca_variance$percent[1], accuracy = 0.1)
+pc2_pct <- scales::percent(pca_variance$percent[2], accuracy = 0.1)
+pc12_pct <- scales::percent(sum(pca_variance$percent[1:2]), accuracy = 0.1)
+```
+
+PC1 explains `r pc1_pct` and PC2 explains `r pc2_pct` of the variance in the `r n_top` most variable probes, together `r pc12_pct`. The PCA used `r nrow(pca_input)` samples. If the tissue groups separate along PC1 or PC2 in the scatter plot, this shows that the dominant expression pattern differs between them. It does not show which genes drive the difference, and it is not evidence for a biological mechanism. The normal group is small (see the table of group sizes), so its position in the plot should be interpreted cautiously.
+
+## Probes contributing most to PC1 and PC2
+
+Each arrow is one probe. Its position is its loading on PC1 and PC2, so probes far from the origin contribute most to those two components.
+
+```{r}
+#| label: 06_rotate
+
+probe_labels <- dat_clean |>
+  select(probe_id, gene_id)
+
+rotation <- pca_fit |>
+  tidy(matrix = "rotation") |>
+  filter(PC %in% 1:2) |>
+  pivot_wider(names_from = "PC", names_prefix = "PC", values_from = "value") |>
+  mutate(length = sqrt(PC1^2 + PC2^2)) |>
+  slice_max(length, n = 15) |>
+  left_join(probe_labels, by = c("column" = "probe_id")) |>
+  mutate(label = if_else(is.na(gene_id) | gene_id %in% c("", "---"),
+                         column,
+                         paste0(gene_id, " (", column, ")")))
+
+arrow_style <- arrow(angle = 20, ends = "first", type = "closed",
+                     length = grid::unit(8, "pt"))
+
+rotation_plot <- ggplot(rotation, aes(PC1, PC2)) +
+  geom_segment(xend = 0, yend = 0, arrow = arrow_style) +
+  geom_text_repel(aes(label = label), size = 3) +
+  coord_fixed(xlim = c(-.025, .04), ylim = c(-.05, .01)) +
+  theme_minimal_grid(12)
+rotation_plot
+```
+
+## Clustering of the most variable probes
+
+The heatmap shows the `r n_heat` most variable probes (by variance across all samples, independent of tissue group). Samples and probes are clustered hierarchically (Ward's method on Euclidean distance), and each probe is scaled across samples so that patterns, not absolute levels, are compared. Because the probes were chosen without using the group labels, any grouping of samples is not built in by the selection.
+
+```{r}
+#| label: 06_heatmap
+#| fig-height: 7
+
+heat_probes <- colnames(pca_input)[1:n_heat]
+
+heat_annotation <- metadata_aug |>
+  select(sample_id, tissue_group, characteristic_1) |>
+  column_to_rownames("sample_id")
+
+heatmap_plot <- pheatmap(
+  t(pca_input[, heat_probes]),
+  scale = "row",
+  clustering_method = "ward.D2",
+  annotation_col = heat_annotation,
+  show_rownames = FALSE,
+  show_colnames = FALSE,
+  silent = TRUE
+)
+grid::grid.newpage()
+grid::grid.draw(heatmap_plot$gtable)
+```
+
+## Save
+
+```{r}
+#| label: 06_save
+
+dir.create(here("results", "figures"), showWarnings = FALSE, recursive = TRUE)
+dir.create(here("results", "tables"),  showWarnings = FALSE, recursive = TRUE)
+
+ggsave(here("results", "figures", "06_pca_overview.png"),
+       plot_grid(pc_scatter, variance_plot, ncol = 2, labels = "AUTO"),
+       width = 11, height = 5, dpi = 300)
+
+png(here("results", "figures", "06_heatmap_top_variable.png"),
+    width = 8, height = 7, units = "in", res = 300)
+grid::grid.draw(heatmap_plot$gtable)
+invisible(dev.off())
+
+write_tsv(pca_variance, here("results", "tables", "06_pca_variance.tsv"))
 ```
