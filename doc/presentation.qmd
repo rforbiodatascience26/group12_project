@@ -94,6 +94,7 @@ ESR1 expression varies across samples and probe sets, highlighting expression he
 VSN-transformation
 
 ```{r}
+#| eval: false
 #| echo: true
 #| code-overflow: scroll
 #| code-block-height: 100px
@@ -119,6 +120,7 @@ dat_clean_aug_vsn <- bind_cols(
 Nest and group by probe
 
 ```{r}
+#| eval: false
 #| echo: true
 #| code-overflow: scroll
 #| code-block-height: 80px
@@ -133,6 +135,7 @@ dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long |>
 Creating the model object
 
 ```{r}
+#| eval: false
 #| echo: true
 #| code-overflow: scroll
 #| code-block-height: 100px
@@ -153,6 +156,7 @@ dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long_nested |>
 Volcano plot
 
 ```{r}
+#| eval: false
 #| echo: true
 #| code-overflow: scroll
 #| code-block-height: 80px
