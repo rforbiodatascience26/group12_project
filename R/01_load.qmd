@@ -112,7 +112,7 @@ cat("Data directory:", data_dir, "\n")
 # GEO accession and download URL
 geo_accession <- "GSE7904"
 
-geo_url <- paste0(
+geo_url <- stringr::str_c(
   "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/",
   geo_accession,
   "/matrix/",
@@ -123,7 +123,7 @@ geo_url <- paste0(
 # Define the destination of the original file
 series_matrix_file <- file.path(
   raw_dir,
-  paste0(geo_accession, "_series_matrix.txt.gz")
+  stringr::str_c(geo_accession, "_series_matrix.txt.gz")
 )
 
 # Download the file only if it does not already exist
@@ -162,7 +162,9 @@ print(tools::md5sum(series_matrix_file))
 #| label: 01_inspect-source
 #| message: false
 
-# Open the compressed GEO file and read its contents
+# Open the compressed GEO file as a text connection.
+# gzfile() and readLines() are base-R connection functions; they are
+# appropriate here because we need to inspect the GEO file line by line.
 geo_connection <- gzfile(series_matrix_file, open = "rt")
 geo_lines <- readLines(geo_connection, warn = FALSE)
 close(geo_connection)
@@ -184,23 +186,26 @@ cat(head(geo_lines, 35), sep = "\n")
 # its values for all samples (excluding the field-name column).
 extract_sample_field <- function(field_name) {
 
-  line_index <- which(startsWith(geo_lines, field_name))
+  line_index <- stringr::str_which(
+    geo_lines,
+    stringr::regex(stringr::str_c("^", stringr::str_escape(field_name)))
+  )
 
   if (length(line_index) == 0) {
     return(NULL)
   }
 
-  # Read the metadata line as tab-separated data
-  parsed <- read.delim(
-    text = geo_lines[line_index[1]],
-    header = FALSE,
-    sep = "\t",
+  # Read the metadata line as tab-separated data using readr.
+  parsed <- readr::read_tsv(
+    I(geo_lines[line_index[1]]),
+    col_names = FALSE,
     quote = "\"",
-    check.names = FALSE,
-    stringsAsFactors = FALSE
+    name_repair = "minimal",
+    show_col_types = FALSE,
+    progress = FALSE
   )
 
-  as.character(unlist(parsed[1, -1], use.names = FALSE))
+  as.character(unlist(dplyr::select(parsed, -1), use.names = FALSE))
 }
 
 # Extract sample identifiers, titles and source descriptions.
@@ -211,22 +216,23 @@ sample_sources <- extract_sample_field("!Sample_source_name_ch1")
 
 # Find all GEO rows containing sample characteristics.
 # Each row can describe a different characteristic for the samples.
-characteristic_indices <- which(
-  startsWith(geo_lines, "!Sample_characteristics_ch1")
+characteristic_indices <- stringr::str_which(
+  geo_lines,
+  "^!Sample_characteristics_ch1"
 )
 
-characteristics <- lapply(characteristic_indices, function(i) {
+characteristics <- purrr::map(characteristic_indices, function(i) {
 
-  parsed <- read.delim(
-    text = geo_lines[i],
-    header = FALSE,
-    sep = "\t",
+  parsed <- readr::read_tsv(
+    I(geo_lines[i]),
+    col_names = FALSE,
     quote = "\"",
-    check.names = FALSE,
-    stringsAsFactors = FALSE
+    name_repair = "minimal",
+    show_col_types = FALSE,
+    progress = FALSE
   )
 
-  as.character(unlist(parsed[1, -1], use.names = FALSE))
+  as.character(unlist(dplyr::select(parsed, -1), use.names = FALSE))
 })
 
 # Create the metadata table
@@ -237,12 +243,17 @@ sample_metadata <- tibble(
 )
 
 # Add each characteristics row as a separate metadata column.
-# characteristic_1, for example, contains the first GEO characteristic
-# for every sample; it is not a count of characteristics.
-for (i in seq_along(characteristics)) {
-  sample_metadata[[paste0("characteristic_", i)]] <-
-    characteristics[[i]]
-}
+# purrr::map() above parses each GEO characteristics row, and bind_cols()
+# attaches the resulting named columns to the metadata tibble.
+characteristic_columns <- purrr::set_names(
+  characteristics,
+  stringr::str_c("characteristic_", seq_along(characteristics))
+)
+
+sample_metadata <- dplyr::bind_cols(
+  sample_metadata,
+  tibble::as_tibble(characteristic_columns)
+)
 
 # Remove temporary extraction objects that are no longer needed
 rm(characteristic_indices, characteristics)
@@ -259,8 +270,14 @@ head(sample_metadata)
 #| message: false
 
 # Find the lines marking the beginning and end of the expression matrix
-table_begin <- grep("^!series_matrix_table_begin", geo_lines)
-table_end <- grep("^!series_matrix_table_end", geo_lines)
+table_begin <- stringr::str_which(
+  geo_lines,
+  "^!series_matrix_table_begin$"
+)
+table_end <- stringr::str_which(
+  geo_lines,
+  "^!series_matrix_table_end$"
+)
 
 # Check that both markers were found exactly once and in the correct order
 if (length(table_begin) != 1 ||
@@ -279,14 +296,14 @@ expression_lines <- geo_lines[
 ]
 
 # Import the expression matrix
-expression_data <- read.delim(
-  text = paste(expression_lines, collapse = "\n"),
-  header = TRUE,
-  sep = "\t",
+expression_data <- readr::read_tsv(
+  I(stringr::str_c(expression_lines, collapse = "\n")),
+  col_names = TRUE,
   quote = "\"",
-  check.names = FALSE,
-  stringsAsFactors = FALSE,
-  na.strings = c("", "NA")
+  name_repair = "minimal",
+  na = c("", "NA"),
+  show_col_types = FALSE,
+  progress = FALSE
 )
 
 # Remove the temporary text vector; the imported data is now in expression_data
