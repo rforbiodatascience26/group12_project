@@ -397,7 +397,7 @@ dat_clean_aug_vsn_long <- dat_clean_aug_vsn_long |>
 
 #### Nest, and group by probe
 
-Creating a dplyr pipeline, using the group_by() function to group dat_clean_aug_vsn_long dataset by probe and then adding the nest() to the pipeline.
+Creating a dplyr pipeline, using the group_by() function to group dat_clean_aug_vsn_long data set by probe and then adding the nest() to the pipeline.
 
 ```{r}
 #| label: 05_nest_group
@@ -504,7 +504,7 @@ dat_estimates |>
   )
 ```
 
-## Save outputput
+## Save output
 
 ```{r}
 #| label: 05_save 
