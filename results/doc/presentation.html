@@ -391,54 +391,166 @@
     <div class="slides">
 
 
-<section id="slide-1" class="slide level2">
-<h2>Slide 1</h2>
+<section id="gene-expression-analysis-of-breast-cancer" class="slide level2">
+<h2>Gene Expression Analysis of Breast Cancer</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<ul>
+<li><p>Breast cancer is a heterogeneous disease, with molecular differences between tumour subtypes.</p></li>
+<li><p>Gene expression profiling allows us to investigate differences in transcriptional activity between tissue samples.</p></li>
+<li><p>Microarray technology measures the expression levels of thousands of probe sets simultaneously.</p></li>
+<li><p>Our project investigates gene expression differences between breast tumour samples and normal breast tissue.</p></li>
+</ul>
+</div><div class="column" style="width:52%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/clipboard-1197712742.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div></div>
+<div style="text-align: center; margin-top: 0.35em; font-size: 0.88em;">
+<p><strong>MAIN RESEARCH QUESTION</strong></p>
+<p><strong>Which gene expression patterns distinguish breast tumour samples from normal breast tissue in the GSE7904 dataset?</strong></p>
+</div>
 </section>
-<section id="slide-2" class="slide level2">
-<h2>Slide 2</h2>
+<section id="dataset-and-study-design" class="slide level2">
+<h2>Dataset and Study Design</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Characteristic</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Data source</td>
+<td style="text-align: left;">NCBI Gene Expression Omnibus (GEO)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GEO accession</td>
+<td style="text-align: left;">GSE7904</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Organism</td>
+<td style="text-align: left;"><em>Homo sapiens</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Platform</td>
+<td style="text-align: left;">GPL570 — Affymetrix Human Genome U133 Plus 2.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total samples</td>
+<td style="text-align: left;">62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expression measurements</td>
+<td style="text-align: left;">54,675 probe sets</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:48%;">
+<p><strong>Groups used in the main comparison</strong></p>
+<ul>
+<li><strong>Tumour:</strong> 43 samples (Basal, non-BLC and BRCA1)</li>
+<li><strong>Normal breast:</strong> 7 samples</li>
+<li><strong>Normal organelle:</strong> 12 samples — kept separate and excluded from the primary comparison</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/clipboard-3300357376.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div></div>
 </section>
-<section id="slide-3" class="slide level2">
-<h2>Slide 3</h2>
+<section id="data-acquisition-and-initial-data-loading" class="slide level2">
+<h2>Data Acquisition and Initial Data Loading</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<h3 id="data-acquisition">1. Data acquisition</h3>
+<ul>
+<li>Retrieved GSE7904 Series Matrix from NCBI GEO.</li>
+<li>Downloaded the processed expression dataset.</li>
+<li>Used the existing processed data rather than raw CEL files.</li>
+</ul>
+</div><div class="column" style="width:34%;">
+<h3 id="data-extraction">2. Data extraction</h3>
+<ul>
+<li>Extracted the expression matrix from the Series Matrix file.</li>
+<li>Extracted sample-level metadata from GEO annotations.</li>
+<li>Matched sample identifiers between expression data and metadata.</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3 id="initial-validation">3. Initial validation</h3>
+<ul>
+<li>Checked sample and probe dimensions.</li>
+<li>Checked sample identifiers and duplicates.</li>
+<li>Examined missing values and data structure.</li>
+<li>Exported structured files for downstream analysis.</li>
+</ul>
+</div></div>
 </section>
-<section id="slide-4" class="slide level2">
-<h2>Slide 4</h2>
+<section id="data-cleaning-validation-and-final-dataset" class="slide level2">
+<h2>Data Cleaning, Validation and Final Dataset</h2>
+<div class="content">
+<ul>
+<li><p>Kept only the <strong>tumour</strong> and <strong>normal</strong> <strong>breast</strong> samples.</p></li>
+<li><p>Selected the matching sample columns and <strong>ordered</strong> them to match the sample metadata.</p></li>
+<li><p>Matched each probe to its Entrez Gene ID using the GPL570 annotation table.</p></li>
+<li><p>Checked the <strong>dimensions</strong> and <strong>missing values</strong> in the cleaned data and metadata.</p></li>
+<li><p>Checked for <strong>duplicated</strong> probe IDs, sample IDs.</p></li>
+<li><p>Confirmed that the <strong>sample columns</strong> are in the <strong>same order</strong> as the <strong>metadata</strong>.</p></li>
+<li><p>Saved the cleaned expression data and metadata for downstream analysis.</p></li>
+</ul>
+</div>
 </section>
-<section id="slide-5" class="slide level2">
-<h2>Slide 5</h2>
-</section>
-<section id="dataset-composition" class="slide level2 smaller">
+<section id="dataset-composition" class="slide level2">
 <h2>Dataset Composition</h2>
-<p><strong>50 samples:</strong> 7 normal breast · 43 tumour<br>
-<strong>Mean of sample medians:</strong> 63.21 (normal) · 64.00 (tumour)</p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><img data-src="../results/figures/boxplots_by_tissue_group.png" style="object-fit: contain;;width:100.0%" height="350"></p>
+<p><img data-src="../results/figures/boxplots_by_subgroup.png" style="object-fit: contain;;width:100.0%" height="420"></p>
 </div><div class="column" style="width:50%;">
-<p><img data-src="../results/figures/characteristics_distribution.png" style="object-fit: contain;;width:100.0%" height="350"></p>
+<p><img data-src="../results/figures/characteristics_distribution.png" style="object-fit: contain;;width:100.0%" height="400"></p>
 </div></div>
-<p><strong>Key finding:</strong> Global expression distributions overlap between tumour and normal samples.</p>
+<p><strong>Key finding:</strong> Global expression distributions overlap between tumour and normal samples. Most samples are tumours (43/50), with similar median expression levels across tissue groups but greater variability among tumour samples.</p>
+</section>
+<section id="expression-value-distribution" class="slide level2">
+<h2>Expression Value Distribution</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Full distribution</strong></p>
+<p><img data-src="../results/figures/histogram_full.png" style="width:85.0%"></p>
+</div><div class="column" style="width:40%;">
+<p><strong>Zoomed distribution</strong></p>
+<p><img data-src="../results/figures/histogram_zoomed.png" style="transform: translateX(100px);;width:90.0%"></p>
+</div><p><strong>Key finding:</strong> Expression values are strongly right-skewed, with most measurements concentrated at low values and a long upper tail.</p>
+</div>
 </section>
 <section id="esr1-expression-heterogeneity" class="slide level2">
 <h2>ESR1 Expression Heterogeneity</h2>
 <div class="columns">
-<div class="column" style="width:70%;">
+<div class="column" style="width:50%;">
 <p><img data-src="../results/figures/boxplots_selected.png" style="width:85.0%"></p>
 </div><div class="column" style="width:30%;">
 <h3 id="key-finding">Key finding</h3>
-<p>ESR1 expression varies across samples and probe sets, highlighting expression heterogeneity.</p>
+<p>ESR1 expression varies across samples, with elevated signals in a subset of tumour samples, highlighting tumour heterogeneity. Different probe sets targeting ESR1 also show distinct expression patterns, emphasising the importance of interpreting microarray measurements at the probe-set level.</p>
 </div></div>
 </section>
-<section id="differential-expression-analysis---linear-models" class="slide level2 smaller">
+<section id="differential-expression-analysis---linear-models" class="slide level2">
 <h2>Differential expression analysis - Linear models</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div style="font-size: 0.7em; line-height: 1.1;">
 <ul>
 <li>dChip-normalized data</li>
 <li>Not log2() scaled</li>
 <li>Mean–variance dependence</li>
 </ul>
-</div>
 <p>VSN-transformation</p>
 <div class="cell" data-code-block-height="100px">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r code-overflow-scroll number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="co"># Extract only numerical expression columns</span></span>
@@ -457,7 +569,7 @@
 <span id="cb1-14"><a href=""></a>  <span class="fu">as.data.frame</span>(expr_vsn)</span>
 <span id="cb1-15"><a href=""></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>![](results/figures/05_key_plot_1.png){fig-alt=“Relationship between mean expression and standard deviation” height=“180px”}</p>
+<p>![](results/figures/05_key_plot_1.png){fig-alt=“Relationship between mean expression and standard deviation” width=“80%”}</p>
 <p>Nest and group by probe</p>
 <div class="cell" data-code-block-height="80px">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r code-overflow-scroll number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>dat_clean_aug_vsn_long_nested <span class="ot">&lt;-</span> dat_clean_aug_vsn_long <span class="sc">|&gt;</span></span>
@@ -501,14 +613,8 @@
 <span id="cb4-16"><a href=""></a>      <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
 <span id="cb4-17"><a href=""></a>      <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>![](results/figures/05_key_plot_2.png){fig-alt=“Volcano plot” height=“250px”}</p>
+<p>![](results/figures/05_key_plot_2.png){fig-alt=“Volcano plot” width=“80%”}</p>
 </div></div>
-</section>
-<section id="slide-9" class="slide level2">
-<h2>Slide 9</h2>
-</section>
-<section id="slide-10" class="slide level2">
-<h2>Slide 10</h2>
 <div class="quarto-auto-generated-content">
 <div class="footer footer-default">
 
@@ -546,7 +652,7 @@
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
-'smaller': false,
+'smaller': true,
  
         // Display controls in the bottom right corner
         controls: false,
@@ -691,12 +797,12 @@
         // The "normal" size of the presentation, aspect ratio will be preserved
         // when the presentation is scaled to fit different resolutions. Can be
         // specified using percentage units.
-        width: 1050,
+        width: 1280,
 
-        height: 700,
+        height: 720,
 
         // Factor of the display size that should remain empty around the content
-        margin: 0.1,
+        margin: 5.0e-2,
 
         math: {
           mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js',

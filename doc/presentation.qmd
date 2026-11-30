@@ -105,73 +105,55 @@ execute:
 -   Confirmed that the **sample columns** are in the **same order** as the **metadata**.
 
 -   Saved the cleaned expression data and metadata for downstream analysis.
-
 :::
+
 
 ## Dataset Composition
 
 ::::: columns
 ::: {.column width="50%"}
-![](../results/figures/sample_composition.png){width="85%"}
+![](../results/figures/boxplots_by_subgroup.png){width="100%" height="420px" style="object-fit: contain;"}
 :::
 
 ::: {.column width="50%"}
-![](../results/figures/characteristics_distribution.png){width="85%"}
-:::
-:::::
-
-**Key finding:** The dataset contains 43 tumour and 7 normal breast samples, showing a substantial group imbalance.
-
-## Global Expression Distributions
-
-::::: columns
-::: {.column width="35%"}
-#### Group Summary
-
-| Tissue group  |   n | Mean of sample medians |
-|---------------|----:|-----------------------:|
-| Normal breast |   7 |                  63.21 |
-| Tumour        |  43 |                  64.00 |
-:::
-
-::: {.column width="45%"}
-![](../results/figures/boxplots_by_tissue_group.png){width="100%" style="transform: translateX(150px);"}
+![](../results/figures/characteristics_distribution.png){width="100%" height="400px" style="object-fit: contain;"}
 :::
 :::::
 
 **Key finding:** Global expression distributions overlap between tumour and normal samples.
+Most samples are tumours (43/50), with similar median expression levels across tissue groups but greater variability among tumour samples.
+
 
 ## Expression Value Distribution
 
 ::::: columns
-::: {.column width="45%"}
+::: {.column width="40%"}
 **Full distribution**
 
 ![](../results/figures/histogram_full.png){width="85%"}
 :::
 
-::: {.column width="55%"}
+::: {.column width="40%"}
 **Zoomed distribution**
 
-![](../results/figures/histogram_zoomed.png){width="75%"}
+![](../results/figures/histogram_zoomed.png){style="transform: translateX(100px);"width="90%"}
 :::
-:::::
 
-::: {style="font-size: 0.7em;"}
+
 **Key finding:** Expression values are strongly right-skewed, with most measurements concentrated at low values and a long upper tail.
-:::
+::::
 
 ## ESR1 Expression Heterogeneity
 
 ::::: columns
-::: {.column width="70%"}
+::: {.column width="50%"}
 ![](../results/figures/boxplots_selected.png){width="85%"}
 :::
 
 ::: {.column width="30%"}
 ### Key finding
 
-ESR1 expression varies across samples and probe sets, highlighting expression heterogeneity.
+ESR1 expression varies across samples, with elevated signals in a subset of tumour samples, highlighting tumour heterogeneity. Different probe sets targeting ESR1 also show distinct expression patterns, emphasising the importance of interpreting microarray measurements at the probe-set level.
 :::
 :::::
 
