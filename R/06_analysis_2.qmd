@@ -7,7 +7,7 @@ Secondary, exploratory analysis of overall expression patterns in GSE7904: princ
 ## Input / Output
 
 |   | File |
-|----|----|
+|------------------------------------|------------------------------------|
 | **Reads** | `data/02_dat_clean.tsv`, `data/03_sample_metadata_aug.rds` |
 | **Writes** | `results/figures/06_pca_overview.png`, `results/figures/06_heatmap_top_variable.png`, `results/tables/06_pca_variance.tsv` |
 
@@ -213,6 +213,9 @@ dir.create(here("results", "tables"),  showWarnings = FALSE, recursive = TRUE)
 ggsave(here("results", "figures", "06_pca_overview.png"),
        plot_grid(pc_scatter, variance_plot, ncol = 2, labels = "AUTO"),
        width = 11, height = 5, dpi = 300)
+
+ggsave(here("results", "figures", "06_pca_scatter.png"),
+       pc_scatter, width = 6.5, height = 5, dpi = 300)
 
 png(here("results", "figures", "06_heatmap_top_variable.png"),
     width = 8, height = 7, units = "in", res = 300)

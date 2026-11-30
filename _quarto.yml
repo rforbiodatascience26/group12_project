@@ -1,6 +1,6 @@
 # tells quarto to render the files to the results folder
-project:
-  output-dir: results
+#project:
+  #output-dir: results/
 
 # formats all quarto documents
 format:
