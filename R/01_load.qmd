@@ -6,72 +6,57 @@ Load the raw GSE7904 expression data and sample metadata. Record the source, pla
 
 ## Input / Output
 
-| Type | File |
-|:--|:--|
-| **Reads** | `data/_raw/GSE7904_series_matrix.txt.gz` |
-| **Writes** | `data/01_dat_load.tsv` |
-| **Writes** | `data/01_sample_metadata.tsv` |
-
+| Type       | File                                     |
+|:-----------|:-----------------------------------------|
+| **Reads**  | `data/_raw/GSE7904_series_matrix.txt.gz` |
+| **Writes** | `data/01_dat_load.tsv`                   |
+| **Writes** | `data/01_sample_metadata.tsv`            |
 
 ## Data provenance
 
 ### Dataset identification
 
-The expression data used in this project originate from the
-Gene Expression Omnibus (GEO) database, maintained by the
-National Center for Biotechnology Information (NCBI).
+The expression data used in this project originate from the Gene Expression Omnibus (GEO) database, maintained by the National Center for Biotechnology Information (NCBI).
 
-- **GEO accession:** GSE7904
-- **Study title:** Expression data from human breast tissue
-- **Organism:** Homo sapiens
-- **GEO platform:** GPL570
-- **Measurement technology:** Affymetrix microarray
+-   **GEO accession:** GSE7904
+-   **Study title:** Expression data from human breast tissue
+-   **Organism:** Homo sapiens
+-   **GEO platform:** GPL570
+-   **Measurement technology:** Affymetrix microarray
 
-Original dataset:
-https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7904
+Original dataset: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7904
 
 ### Platform and measurement information
 
-The dataset was generated using the Affymetrix Human Genome
-U133 Plus 2.0 Array (GPL570).
+The dataset was generated using the Affymetrix Human Genome U133 Plus 2.0 Array (GPL570).
 
-The imported expression measurements are identified in the
-GEO Series Matrix file as dChip signal values.
+The imported expression measurements are identified in the GEO Series Matrix file as dChip signal values.
 
-These measurements are preserved as provided in the GEO
-Series Matrix file. No additional logarithmic transformation
-or normalization is performed during the data-loading step.
+These measurements are preserved as provided in the GEO Series Matrix file. No additional logarithmic transformation or normalization is performed during the data-loading step.
 
 ### Download information
 
-The original GEO Series Matrix file is downloaded from NCBI
-and stored in the project's `data/_raw/` directory.
+The original GEO Series Matrix file is downloaded from NCBI and stored in the project's `data/_raw/` directory.
 
-- **Source file:** GSE7904_series_matrix.txt.gz
-- **File format:** Compressed tab-delimited text
-- **Download URL:**
-  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7904/matrix/GSE7904_series_matrix.txt.gz
+-   **Source file:** GSE7904_series_matrix.txt.gz
+-   **File format:** Compressed tab-delimited text
+-   **Download URL:** https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7904/matrix/GSE7904_series_matrix.txt.gz
 
-The downloaded source file is preserved unchanged.
-Its MD5 checksum is calculated to support file integrity
-verification.
+The downloaded source file is preserved unchanged. Its MD5 checksum is calculated to support file integrity verification.
 
 ### Dataset composition
 
 The imported dataset contains:
 
-- 62 biological samples
-- 54,675 Affymetrix probe identifiers
-- 43 tumour samples
-- 7 normal breast samples
-- 12 normal organelle samples
+-   62 biological samples
+-   54,675 Affymetrix probe identifiers
+-   43 tumour samples
+-   7 normal breast samples
+-   12 normal organelle samples
 
-The tumour samples include Basal, non-BLC and BRCA1
-characteristics.
+The tumour samples include Basal, non-BLC and BRCA1 characteristics.
 
-The normal breast and normal organelle samples are retained
-as separate biological groups.
-
+The normal breast and normal organelle samples are retained as separate biological groups.
 
 ## Setup
 
@@ -173,9 +158,6 @@ close(geo_connection)
 cat(head(geo_lines, 35), sep = "\n")
 
 ```
-
-
-
 
 ```{r}
 
@@ -391,7 +373,6 @@ sample_metadata %>%
 
 ```
 
-
 ```{r}
 
 #| label: 01_validate-data
@@ -431,7 +412,6 @@ cat(
 )
 
 ```
-
 
 ## Save output
 
@@ -507,4 +487,3 @@ print(saved_metadata %>% count(tissue_group))
 cat("\nAll saved output validation checks passed!\n")
 
 ```
-
