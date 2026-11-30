@@ -6,14 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Ricsi">
-<meta name="author" content="Daniel">
-<meta name="author" content="Kostas">
-<meta name="author" content="Sasa">
-<meta name="author" content="Marie">
-<meta name="dcterms.date" content="2026-11-12">
+<meta name="dcterms.date" content="2026-11-30">
 
-<title>00 All: Full project workflow</title>
+<title>load</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -3090,63 +3085,22 @@ vertical-align: -.125em;
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a>
+  <li><a href="#load" id="toc-load" class="nav-link active" data-scroll-target="#load">01 Load</a>
   <ul class="collapse">
   <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">Purpose</a></li>
-  </ul></li>
-  <li><a href="#load" id="toc-load" class="nav-link" data-scroll-target="#load">01 Load</a>
-  <ul class="collapse">
-  <li><a href="#purpose-1" id="toc-purpose-1" class="nav-link" data-scroll-target="#purpose-1">Purpose</a></li>
   <li><a href="#input-output" id="toc-input-output" class="nav-link" data-scroll-target="#input-output">Input / Output</a></li>
+  <li><a href="#data-provenance" id="toc-data-provenance" class="nav-link" data-scroll-target="#data-provenance">Data provenance</a>
+  <ul class="collapse">
+  <li><a href="#dataset-identification" id="toc-dataset-identification" class="nav-link" data-scroll-target="#dataset-identification">Dataset identification</a></li>
+  <li><a href="#platform-and-measurement-information" id="toc-platform-and-measurement-information" class="nav-link" data-scroll-target="#platform-and-measurement-information">Platform and measurement information</a></li>
+  <li><a href="#download-information" id="toc-download-information" class="nav-link" data-scroll-target="#download-information">Download information</a></li>
+  <li><a href="#dataset-composition" id="toc-dataset-composition" class="nav-link" data-scroll-target="#dataset-composition">Dataset composition</a></li>
+  </ul></li>
   <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
   <li><a href="#load-data" id="toc-load-data" class="nav-link" data-scroll-target="#load-data">Load data</a></li>
-  <li><a href="#initial-checks" id="toc-initial-checks" class="nav-link" data-scroll-target="#initial-checks">Initial checks</a></li>
+  <li><a href="#initial-checks-and-data-import" id="toc-initial-checks-and-data-import" class="nav-link" data-scroll-target="#initial-checks-and-data-import">Initial checks and data import</a></li>
   <li><a href="#save-output" id="toc-save-output" class="nav-link" data-scroll-target="#save-output">Save output</a></li>
-  </ul></li>
-  <li><a href="#clean" id="toc-clean" class="nav-link" data-scroll-target="#clean">02 Clean</a>
-  <ul class="collapse">
-  <li><a href="#purpose-2" id="toc-purpose-2" class="nav-link" data-scroll-target="#purpose-2">Purpose</a></li>
-  <li><a href="#input-output-1" id="toc-input-output-1" class="nav-link" data-scroll-target="#input-output-1">Input / Output</a></li>
-  <li><a href="#setup-1" id="toc-setup-1" class="nav-link" data-scroll-target="#setup-1">Setup</a></li>
-  <li><a href="#load-data-1" id="toc-load-data-1" class="nav-link" data-scroll-target="#load-data-1">Load data</a></li>
-  <li><a href="#initial-checks-1" id="toc-initial-checks-1" class="nav-link" data-scroll-target="#initial-checks-1">Initial checks</a></li>
-  <li><a href="#save-output-1" id="toc-save-output-1" class="nav-link" data-scroll-target="#save-output-1">Save output</a></li>
-  </ul></li>
-  <li><a href="#augment" id="toc-augment" class="nav-link" data-scroll-target="#augment">03 Augment</a>
-  <ul class="collapse">
-  <li><a href="#purpose-3" id="toc-purpose-3" class="nav-link" data-scroll-target="#purpose-3">Purpose</a></li>
-  <li><a href="#input-output-2" id="toc-input-output-2" class="nav-link" data-scroll-target="#input-output-2">Input / Output</a></li>
-  <li><a href="#setup-2" id="toc-setup-2" class="nav-link" data-scroll-target="#setup-2">Setup</a></li>
-  <li><a href="#load-data-2" id="toc-load-data-2" class="nav-link" data-scroll-target="#load-data-2">Load data</a></li>
-  <li><a href="#initial-checks-2" id="toc-initial-checks-2" class="nav-link" data-scroll-target="#initial-checks-2">Initial checks</a></li>
-  <li><a href="#save-output-2" id="toc-save-output-2" class="nav-link" data-scroll-target="#save-output-2">Save output</a></li>
-  </ul></li>
-  <li><a href="#describe" id="toc-describe" class="nav-link" data-scroll-target="#describe">04 Describe</a>
-  <ul class="collapse">
-  <li><a href="#purpose-4" id="toc-purpose-4" class="nav-link" data-scroll-target="#purpose-4">Purpose</a></li>
-  <li><a href="#input-output-3" id="toc-input-output-3" class="nav-link" data-scroll-target="#input-output-3">Input / Output</a></li>
-  <li><a href="#setup-3" id="toc-setup-3" class="nav-link" data-scroll-target="#setup-3">Setup</a></li>
-  <li><a href="#load-data-3" id="toc-load-data-3" class="nav-link" data-scroll-target="#load-data-3">Load data</a></li>
-  <li><a href="#initial-checks-3" id="toc-initial-checks-3" class="nav-link" data-scroll-target="#initial-checks-3">Initial checks</a></li>
-  <li><a href="#save-output-3" id="toc-save-output-3" class="nav-link" data-scroll-target="#save-output-3">Save output</a></li>
-  </ul></li>
-  <li><a href="#analysis-1" id="toc-analysis-1" class="nav-link" data-scroll-target="#analysis-1">05 Analysis 1</a>
-  <ul class="collapse">
-  <li><a href="#purpose-5" id="toc-purpose-5" class="nav-link" data-scroll-target="#purpose-5">Purpose</a></li>
-  <li><a href="#input-output-4" id="toc-input-output-4" class="nav-link" data-scroll-target="#input-output-4">Input / Output</a></li>
-  <li><a href="#setup-4" id="toc-setup-4" class="nav-link" data-scroll-target="#setup-4">Setup</a></li>
-  <li><a href="#load-data-4" id="toc-load-data-4" class="nav-link" data-scroll-target="#load-data-4">Load data</a></li>
-  <li><a href="#initial-checks-4" id="toc-initial-checks-4" class="nav-link" data-scroll-target="#initial-checks-4">Initial checks</a></li>
-  <li><a href="#save-output-4" id="toc-save-output-4" class="nav-link" data-scroll-target="#save-output-4">Save output</a></li>
-  </ul></li>
-  <li><a href="#analysis-2" id="toc-analysis-2" class="nav-link" data-scroll-target="#analysis-2">06 Analysis 2</a>
-  <ul class="collapse">
-  <li><a href="#purpose-6" id="toc-purpose-6" class="nav-link" data-scroll-target="#purpose-6">Purpose</a></li>
-  <li><a href="#input-output-5" id="toc-input-output-5" class="nav-link" data-scroll-target="#input-output-5">Input / Output</a></li>
-  <li><a href="#setup-5" id="toc-setup-5" class="nav-link" data-scroll-target="#setup-5">Setup</a></li>
-  <li><a href="#load-data-5" id="toc-load-data-5" class="nav-link" data-scroll-target="#load-data-5">Load data</a></li>
-  <li><a href="#initial-checks-5" id="toc-initial-checks-5" class="nav-link" data-scroll-target="#initial-checks-5">Initial checks</a></li>
-  <li><a href="#save-output-5" id="toc-save-output-5" class="nav-link" data-scroll-target="#save-output-5">Save output</a></li>
+  <li><a href="#final-validation" id="toc-final-validation" class="nav-link" data-scroll-target="#final-validation">Final validation</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -3155,28 +3109,17 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">00 All: Full project workflow</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Authors</div>
-    <div class="quarto-title-meta-contents">
-             <p>Ricsi </p>
-             <p>Daniel </p>
-             <p>Kostas </p>
-             <p>Sasa </p>
-             <p>Marie </p>
-          </div>
-  </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 12, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -3188,21 +3131,10 @@ vertical-align: -.125em;
 </header>
 
 
-<section id="section" class="level1">
-<h1></h1>
-<section id="purpose" class="level2">
-<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
-<p>Renders every analysis document in the required order. Each document runs independently and writes its own HTML to `results/`.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quarto)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-</section>
 <section id="load" class="level1">
 <h1>01 Load</h1>
-<section id="purpose-1" class="level2">
-<h2 class="anchored" data-anchor-id="purpose-1">Purpose</h2>
+<section id="purpose" class="level2">
+<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
 <p>Load the raw GSE7904 expression data and sample metadata. Record the source, platform and initial checks.</p>
 </section>
 <section id="input-output" class="level2">
@@ -3210,322 +3142,736 @@ vertical-align: -.125em;
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th></th>
-<th>File</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">File</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Reads</strong></td>
-<td><code>data/_raw/&lt;raw file name&gt;</code></td>
+<td style="text-align: left;"><strong>Reads</strong></td>
+<td style="text-align: left;"><code>data/_raw/GSE7904_series_matrix.txt.gz</code></td>
 </tr>
 <tr class="even">
-<td><strong>Writes</strong></td>
-<td><code>data/01_dat_load.tsv</code></td>
+<td style="text-align: left;"><strong>Writes</strong></td>
+<td style="text-align: left;"><code>data/01_dat_load.tsv</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Writes</strong></td>
+<td style="text-align: left;"><code>data/01_sample_metadata.tsv</code></td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="data-provenance" class="level2">
+<h2 class="anchored" data-anchor-id="data-provenance">Data provenance</h2>
+<section id="dataset-identification" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-identification">Dataset identification</h3>
+<p>The expression data used in this project originate from the Gene Expression Omnibus (GEO) database, maintained by the National Center for Biotechnology Information (NCBI).</p>
+<ul>
+<li><strong>GEO accession:</strong> GSE7904</li>
+<li><strong>Study title:</strong> Expression data from human breast tissue</li>
+<li><strong>Organism:</strong> Homo sapiens</li>
+<li><strong>GEO platform:</strong> GPL570</li>
+<li><strong>Measurement technology:</strong> Affymetrix microarray</li>
+</ul>
+<p>Original dataset: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7904</p>
+</section>
+<section id="platform-and-measurement-information" class="level3">
+<h3 class="anchored" data-anchor-id="platform-and-measurement-information">Platform and measurement information</h3>
+<p>The dataset was generated using the Affymetrix Human Genome U133 Plus 2.0 Array (GPL570).</p>
+<p>The imported expression measurements are identified in the GEO Series Matrix file as dChip signal values.</p>
+<p>These measurements are preserved as provided in the GEO Series Matrix file. No additional logarithmic transformation or normalization is performed during the data-loading step.</p>
+</section>
+<section id="download-information" class="level3">
+<h3 class="anchored" data-anchor-id="download-information">Download information</h3>
+<p>The original GEO Series Matrix file is downloaded from NCBI and stored in the project’s <code>data/_raw/</code> directory.</p>
+<ul>
+<li><strong>Source file:</strong> GSE7904_series_matrix.txt.gz</li>
+<li><strong>File format:</strong> Compressed tab-delimited text</li>
+<li><strong>Download URL:</strong> https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7904/matrix/GSE7904_series_matrix.txt.gz</li>
+</ul>
+<p>The downloaded source file is preserved unchanged. Its MD5 checksum is calculated to support file integrity verification.</p>
+</section>
+<section id="dataset-composition" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-composition">Dataset composition</h3>
+<p>The imported dataset contains:</p>
+<ul>
+<li>62 biological samples</li>
+<li>54,675 Affymetrix probe identifiers</li>
+<li>43 tumour samples</li>
+<li>7 normal breast samples</li>
+<li>12 normal organelle samples</li>
+</ul>
+<p>The tumour samples include Basal, non-BLC and BRCA1 characteristics.</p>
+<p>The normal breast and normal organelle samples are retained as separate biological groups.</p>
+</section>
+</section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">&quot;R&quot;</span>, <span class="st">&quot;99_proj_func.R&quot;</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_setup</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load required packages</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.1
+✔ ggplot2   3.5.1     ✔ tibble    3.2.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.1
+✔ purrr     1.0.4     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>here() starts at /net/pupil1/home/people/s260367/projects/group12_project</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify the project root directory</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>project_root <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the data directories</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>raw_dir <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;_raw&quot;</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>data_dir <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the directories if they do not already exist.</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># This is important because Git does not include the ignored data/ folder.</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(data_dir, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(raw_dir, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Display project information</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Project root:&quot;</span>, project_root, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Project root: /net/pupil1/home/people/s260367/projects/group12_project </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Raw data directory:&quot;</span>, raw_dir, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Raw data directory: /net/pupil1/home/people/s260367/projects/group12_project/data/_raw </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Data directory:&quot;</span>, data_dir, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Data directory: /net/pupil1/home/people/s260367/projects/group12_project/data </code></pre>
+</div>
 </div>
 </section>
 <section id="load-data" class="level2">
 <h2 class="anchored" data-anchor-id="load-data">Load data</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace with the real loading code</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># raw_data &lt;- read_excel(here(&quot;data&quot;, &quot;_raw&quot;, &quot;raw_data.xlsx&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_load-data</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># GEO accession and download URL</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>geo_accession <span class="ot">&lt;-</span> <span class="st">&quot;GSE7904&quot;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>geo_url <span class="ot">&lt;-</span> stringr<span class="sc">::</span><span class="fu">str_c</span>(</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/&quot;</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  geo_accession,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;/matrix/&quot;</span>,</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  geo_accession,</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;_series_matrix.txt.gz&quot;</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the destination of the original file</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>series_matrix_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  raw_dir,</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  stringr<span class="sc">::</span><span class="fu">str_c</span>(geo_accession, <span class="st">&quot;_series_matrix.txt.gz&quot;</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Download the file only if it does not already exist</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(series_matrix_file)) {</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">download.file</span>(</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">url =</span> geo_url,</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">destfile =</span> series_matrix_file,</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>,</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;libcurl&quot;</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify that the downloaded file exists and is not empty</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(series_matrix_file) <span class="sc">||</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">file.info</span>(series_matrix_file)<span class="sc">$</span>size <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;The GEO Series Matrix file was not downloaded correctly.&quot;</span>)</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Report file information</span></span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Download successful!</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Download successful!</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;File:&quot;</span>, series_matrix_file, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>File: /net/pupil1/home/people/s260367/projects/group12_project/data/_raw/GSE7904_series_matrix.txt.gz </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;File size:&quot;</span>, <span class="fu">round</span>(<span class="fu">file.info</span>(series_matrix_file)<span class="sc">$</span>size <span class="sc">/</span> <span class="dv">1024</span><span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span>), <span class="st">&quot;MB</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>File size: 10.49 MB</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate an MD5 checksum for provenance</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;MD5 checksum:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MD5 checksum:</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tools<span class="sc">::</span><span class="fu">md5sum</span>(series_matrix_file))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>/net/pupil1/home/people/s260367/projects/group12_project/data/_raw/GSE7904_series_matrix.txt.gz 
+                                                             &quot;00d28ddc36fb6909877dacd39ed37b89&quot; </code></pre>
+</div>
 </div>
 </section>
-<section id="initial-checks" class="level2">
-<h2 class="anchored" data-anchor-id="initial-checks">Initial checks</h2>
+<section id="initial-checks-and-data-import" class="level2">
+<h2 class="anchored" data-anchor-id="initial-checks-and-data-import">Initial checks and data import</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: dimensions, column types, missing values, sample IDs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_inspect-source</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Open the compressed GEO file as a text connection.</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># gzfile() and readLines() are base-R connection functions; they are</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co"># appropriate here because we need to inspect the GEO file line by line.</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>geo_connection <span class="ot">&lt;-</span> <span class="fu">gzfile</span>(series_matrix_file, <span class="at">open =</span> <span class="st">&quot;rt&quot;</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>geo_lines <span class="ot">&lt;-</span> <span class="fu">readLines</span>(geo_connection, <span class="at">warn =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="fu">close</span>(geo_connection)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the first 35 lines to inspect the file structure</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">head</span>(geo_lines, <span class="dv">35</span>), <span class="at">sep =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>!Series_title   &quot;Expression data from human breast tissue&quot;
+!Series_geo_accession   &quot;GSE7904&quot;
+!Series_status  &quot;Public on May 30 2007&quot;
+!Series_submission_date &quot;May 25 2007&quot;
+!Series_last_update_date    &quot;Mar 25 2019&quot;
+!Series_pubmed_id   &quot;16473279&quot;
+!Series_summary &quot;bulk breast tumor RNA from patient&quot;
+!Series_summary &quot;Abstract: Sporadic basal-like cancers (BLC) are a distinct class of human breast cancers that are phenotypically similar to BRCA1-associated cancers. Like BRCA1-deficient tumors, most BLC lack markers of a normal inactive X chromosome (Xi). Duplication of the active X chromosome and loss of Xi characterized almost half of BLC cases tested. Others contained biparental but nonheterochromatinized X chromosomes or gains of X chromosomal DNA. These abnormalities did not lead to a global increase in X chromosome transcription but were associated with overexpression of a small subset of X chromosomal genes. Other, equally aneuploid, but non-BLC rarely displayed these X chromosome abnormalities. These results suggest that X chromosome abnormalities contribute to the pathogenesis of BLC, both inherited and sporadic.&quot;
+!Series_summary &quot;total 62 sample incudes 43 tumor, 7 normal breast and  12 normal organelle&quot;
+!Series_summary &quot;Keywords: disease state analysis&quot;
+!Series_overall_design  &quot;compare expression of tumor to normal breast tissue&quot;
+!Series_type    &quot;Expression profiling by array&quot;
+!Series_contributor &quot;Andrea,,Richardson&quot;
+!Series_sample_id   &quot;GSM194397 GSM194398 GSM194399 GSM194400 GSM194401 GSM194402 GSM194403 GSM194404 GSM194405 GSM194406 GSM194407 GSM194408 GSM194409 GSM194410 GSM194411 GSM194412 GSM194413 GSM194414 GSM194415 GSM194416 GSM194417 GSM194418 GSM194419 GSM194420 GSM194421 GSM194422 GSM194423 GSM194424 GSM194425 GSM194426 GSM194427 GSM194428 GSM194429 GSM194430 GSM194431 GSM194432 GSM194433 GSM194434 GSM194435 GSM194436 GSM194437 GSM194438 GSM194439 GSM194440 GSM194441 GSM194442 GSM194443 GSM194444 GSM194445 GSM194446 GSM194447 GSM194448 GSM194449 GSM194450 GSM194451 GSM194452 GSM194453 GSM194454 GSM194455 GSM194456 GSM194457 GSM194458 &quot;
+!Series_contact_name    &quot;Andrea,,Richardson&quot;
+!Series_contact_email   &quot;arichardson@partners.org&quot;
+!Series_contact_phone   &quot;617-732-4764&quot;
+!Series_contact_department  &quot;Pathology&quot;
+!Series_contact_institute   &quot;Brigham and Women&#39;s Hospital&quot;
+!Series_contact_address &quot;75 Francis Street&quot;
+!Series_contact_city    &quot;Boston&quot;
+!Series_contact_state   &quot;MA&quot;
+!Series_contact_zip/postal_code &quot;02115&quot;
+!Series_contact_country &quot;USA&quot;
+!Series_supplementary_file  &quot;ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7904/suppl/GSE7904_RAW.tar&quot;
+!Series_platform_id &quot;GPL570&quot;
+!Series_platform_taxid  &quot;9606&quot;
+!Series_sample_taxid    &quot;9606&quot;
+!Series_relation    &quot;BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA100077&quot;
+
+!Sample_title   &quot;Basal (T118)&quot;  &quot;Basal (T134)&quot;  &quot;Basal (T140)&quot;  &quot;Basal (T141)&quot;  &quot;Basal (T146)&quot;  &quot;Basal (T147)&quot;  &quot;Basal (T149)&quot;  &quot;Basal (T133)&quot;  &quot;Basal (T21)&quot;   &quot;Basal (T56)&quot;   &quot;Basal (T116)&quot;  &quot;Basal (T144)&quot;  &quot;Basal (T129)&quot;  &quot;Basal (T143)&quot;  &quot;Basal (T38)&quot;   &quot;Basal (T123)&quot;  &quot;Basal (T137)&quot;  &quot;Basal (T130)&quot;  &quot;BRCA1 (T636)&quot;  &quot;BRCA1 (T151)&quot;  &quot;BRCA1 (T152)&quot;  &quot;BRCA1 (T911)&quot;  &quot;Non-BLC (T183)&quot;    &quot;Non-BLC (T117)&quot;    &quot;Non-BLC (T115)&quot;    &quot;Non-BLC (T175)&quot;    &quot;Non-BLC (T178)&quot;    &quot;Non-BLC (T74)&quot; &quot;Non-BLC (T162)&quot;    &quot;Non-BLC (T145)&quot;    &quot;Non-BLC (T119)&quot;    &quot;Non-BLC (T188)&quot;    &quot;Non-BLC (T37)&quot; &quot;Non-BLC (T30)&quot; &quot;Non-BLC (T84)&quot; &quot;Non-BLC (T81)&quot; &quot;Non-BLC (T50)&quot; &quot;Non-BLC (T4)&quot;  &quot;Non-BLC (T41)&quot; &quot;Non-BLC (T73)&quot; &quot;Non-BLC (T92)&quot; &quot;Non-BLC (T161)&quot;    &quot;Non-BLC (T44)&quot; &quot;Normal organelle (NE9)&quot;    &quot;Normal organelle (NE1)&quot;    &quot;Normal organelle (NE2)&quot;    &quot;Normal organelle (NE3)&quot;    &quot;Normal organelle (NE4)&quot;    &quot;Normal organelle (NE5)&quot;    &quot;Normal organelle (NE6)&quot;    &quot;Normal organelle (NE7)&quot;    &quot;Normal organelle (NE8)&quot;    &quot;Normal organelle (NE10)&quot;   &quot;Normal organelle (NE768)&quot;  &quot;Normal organelle (NE817)&quot;  &quot;Normal breast (B42)&quot;   &quot;Normal breast (B58)&quot;   &quot;Normal breast (B60)&quot;   &quot;Normal breast (B64)&quot;   &quot;Normal breast (B69)&quot;   &quot;Normal breast (B83)&quot;   &quot;Normal breast (B87)&quot;
+!Sample_geo_accession   &quot;GSM194397&quot; &quot;GSM194398&quot; &quot;GSM194399&quot; &quot;GSM194400&quot; &quot;GSM194401&quot; &quot;GSM194402&quot; &quot;GSM194403&quot; &quot;GSM194404&quot; &quot;GSM194405&quot; &quot;GSM194406&quot; &quot;GSM194407&quot; &quot;GSM194408&quot; &quot;GSM194409&quot; &quot;GSM194410&quot; &quot;GSM194411&quot; &quot;GSM194412&quot; &quot;GSM194413&quot; &quot;GSM194414&quot; &quot;GSM194415&quot; &quot;GSM194416&quot; &quot;GSM194417&quot; &quot;GSM194418&quot; &quot;GSM194419&quot; &quot;GSM194420&quot; &quot;GSM194421&quot; &quot;GSM194422&quot; &quot;GSM194423&quot; &quot;GSM194424&quot; &quot;GSM194425&quot; &quot;GSM194426&quot; &quot;GSM194427&quot; &quot;GSM194428&quot; &quot;GSM194429&quot; &quot;GSM194430&quot; &quot;GSM194431&quot; &quot;GSM194432&quot; &quot;GSM194433&quot; &quot;GSM194434&quot; &quot;GSM194435&quot; &quot;GSM194436&quot; &quot;GSM194437&quot; &quot;GSM194438&quot; &quot;GSM194439&quot; &quot;GSM194440&quot; &quot;GSM194441&quot; &quot;GSM194442&quot; &quot;GSM194443&quot; &quot;GSM194444&quot; &quot;GSM194445&quot; &quot;GSM194446&quot; &quot;GSM194447&quot; &quot;GSM194448&quot; &quot;GSM194449&quot; &quot;GSM194450&quot; &quot;GSM194451&quot; &quot;GSM194452&quot; &quot;GSM194453&quot; &quot;GSM194454&quot; &quot;GSM194455&quot; &quot;GSM194456&quot; &quot;GSM194457&quot; &quot;GSM194458&quot;
+!Sample_status  &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot; &quot;Public on May 30 2007&quot;
+!Sample_submission_date &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;   &quot;May 25 2007&quot;
+!Sample_last_update_date    &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Aug 28 2018&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;   &quot;Jan 14 2015&quot;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_import-metadata</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reusable function: find one GEO metadata row and return</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co"># its values for all samples (excluding the field-name column).</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>extract_sample_field <span class="ot">&lt;-</span> <span class="cf">function</span>(field_name) {</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  line_index <span class="ot">&lt;-</span> stringr<span class="sc">::</span><span class="fu">str_which</span>(</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    geo_lines,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    stringr<span class="sc">::</span><span class="fu">regex</span>(stringr<span class="sc">::</span><span class="fu">str_c</span>(<span class="st">&quot;^&quot;</span>, stringr<span class="sc">::</span><span class="fu">str_escape</span>(field_name)))</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(line_index) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Read the metadata line as tab-separated data using readr.</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>  parsed <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">I</span>(geo_lines[line_index[<span class="dv">1</span>]]),</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">col_names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">quote =</span> <span class="st">&quot;</span><span class="sc">\&quot;</span><span class="st">&quot;</span>,</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">name_repair =</span> <span class="st">&quot;minimal&quot;</span>,</span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_col_types =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">progress =</span> <span class="cn">FALSE</span></span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.character</span>(<span class="fu">unlist</span>(dplyr<span class="sc">::</span><span class="fu">select</span>(parsed, <span class="sc">-</span><span class="dv">1</span>), <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract sample identifiers, titles and source descriptions.</span></span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a><span class="co"># These vectors are combined below to create one row per sample.</span></span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a>sample_ids <span class="ot">&lt;-</span> <span class="fu">extract_sample_field</span>(<span class="st">&quot;!Sample_geo_accession&quot;</span>)</span>
+<span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a>sample_titles <span class="ot">&lt;-</span> <span class="fu">extract_sample_field</span>(<span class="st">&quot;!Sample_title&quot;</span>)</span>
+<span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a>sample_sources <span class="ot">&lt;-</span> <span class="fu">extract_sample_field</span>(<span class="st">&quot;!Sample_source_name_ch1&quot;</span>)</span>
+<span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Find all GEO rows containing sample characteristics.</span></span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Each row can describe a different characteristic for the samples.</span></span>
+<span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a>characteristic_indices <span class="ot">&lt;-</span> stringr<span class="sc">::</span><span class="fu">str_which</span>(</span>
+<span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a>  geo_lines,</span>
+<span id="cb23-40"><a href="#cb23-40" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;^!Sample_characteristics_ch1&quot;</span></span>
+<span id="cb23-41"><a href="#cb23-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-42"><a href="#cb23-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-43"><a href="#cb23-43" aria-hidden="true" tabindex="-1"></a>characteristics <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(characteristic_indices, <span class="cf">function</span>(i) {</span>
+<span id="cb23-44"><a href="#cb23-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-45"><a href="#cb23-45" aria-hidden="true" tabindex="-1"></a>  parsed <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
+<span id="cb23-46"><a href="#cb23-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">I</span>(geo_lines[i]),</span>
+<span id="cb23-47"><a href="#cb23-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">col_names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb23-48"><a href="#cb23-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">quote =</span> <span class="st">&quot;</span><span class="sc">\&quot;</span><span class="st">&quot;</span>,</span>
+<span id="cb23-49"><a href="#cb23-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">name_repair =</span> <span class="st">&quot;minimal&quot;</span>,</span>
+<span id="cb23-50"><a href="#cb23-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_col_types =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb23-51"><a href="#cb23-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">progress =</span> <span class="cn">FALSE</span></span>
+<span id="cb23-52"><a href="#cb23-52" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-53"><a href="#cb23-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-54"><a href="#cb23-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.character</span>(<span class="fu">unlist</span>(dplyr<span class="sc">::</span><span class="fu">select</span>(parsed, <span class="sc">-</span><span class="dv">1</span>), <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb23-55"><a href="#cb23-55" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb23-56"><a href="#cb23-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-57"><a href="#cb23-57" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the metadata table</span></span>
+<span id="cb23-58"><a href="#cb23-58" aria-hidden="true" tabindex="-1"></a>sample_metadata <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb23-59"><a href="#cb23-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample_id =</span> sample_ids,</span>
+<span id="cb23-60"><a href="#cb23-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample_title =</span> sample_titles,</span>
+<span id="cb23-61"><a href="#cb23-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample_source =</span> sample_sources</span>
+<span id="cb23-62"><a href="#cb23-62" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-63"><a href="#cb23-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-64"><a href="#cb23-64" aria-hidden="true" tabindex="-1"></a><span class="co"># Add each characteristics row as a separate metadata column.</span></span>
+<span id="cb23-65"><a href="#cb23-65" aria-hidden="true" tabindex="-1"></a><span class="co"># purrr::map() above parses each GEO characteristics row, and bind_cols()</span></span>
+<span id="cb23-66"><a href="#cb23-66" aria-hidden="true" tabindex="-1"></a><span class="co"># attaches the resulting named columns to the metadata tibble.</span></span>
+<span id="cb23-67"><a href="#cb23-67" aria-hidden="true" tabindex="-1"></a>characteristic_columns <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">set_names</span>(</span>
+<span id="cb23-68"><a href="#cb23-68" aria-hidden="true" tabindex="-1"></a>  characteristics,</span>
+<span id="cb23-69"><a href="#cb23-69" aria-hidden="true" tabindex="-1"></a>  stringr<span class="sc">::</span><span class="fu">str_c</span>(<span class="st">&quot;characteristic_&quot;</span>, <span class="fu">seq_along</span>(characteristics))</span>
+<span id="cb23-70"><a href="#cb23-70" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-71"><a href="#cb23-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-72"><a href="#cb23-72" aria-hidden="true" tabindex="-1"></a>sample_metadata <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_cols</span>(</span>
+<span id="cb23-73"><a href="#cb23-73" aria-hidden="true" tabindex="-1"></a>  sample_metadata,</span>
+<span id="cb23-74"><a href="#cb23-74" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>(characteristic_columns)</span>
+<span id="cb23-75"><a href="#cb23-75" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-76"><a href="#cb23-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-77"><a href="#cb23-77" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove temporary extraction objects that are no longer needed</span></span>
+<span id="cb23-78"><a href="#cb23-78" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(characteristic_indices, characteristics)</span>
+<span id="cb23-79"><a href="#cb23-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-80"><a href="#cb23-80" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect the result</span></span>
+<span id="cb23-81"><a href="#cb23-81" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(sample_metadata)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 62  4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sample_metadata)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  sample_id sample_title sample_source characteristic_1
+  &lt;chr&gt;     &lt;chr&gt;        &lt;chr&gt;         &lt;chr&gt;           
+1 GSM194397 Basal (T118) T118          Basal           
+2 GSM194398 Basal (T134) T134          Basal           
+3 GSM194399 Basal (T140) T140          Basal           
+4 GSM194400 Basal (T141) T141          Basal           
+5 GSM194401 Basal (T146) T146          Basal           
+6 GSM194402 Basal (T147) T147          Basal           </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_import-expression</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the lines marking the beginning and end of the expression matrix</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>table_begin <span class="ot">&lt;-</span> stringr<span class="sc">::</span><span class="fu">str_which</span>(</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  geo_lines,</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;^!series_matrix_table_begin$&quot;</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>table_end <span class="ot">&lt;-</span> stringr<span class="sc">::</span><span class="fu">str_which</span>(</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  geo_lines,</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;^!series_matrix_table_end$&quot;</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Check that both markers were found exactly once and in the correct order</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(table_begin) <span class="sc">!=</span> <span class="dv">1</span> <span class="sc">||</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">length</span>(table_end) <span class="sc">!=</span> <span class="dv">1</span> <span class="sc">||</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>    table_begin <span class="sc">&gt;=</span> table_end) {</span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Could not identify the expression matrix boundaries in the GEO file.&quot;</span>)</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the positions of the markers</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Expression matrix begins at line:&quot;</span>, table_begin, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Expression matrix begins at line: 68 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Expression matrix ends at line:&quot;</span>, table_end, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Expression matrix ends at line: 54745 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract the lines containing the expression matrix</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>expression_lines <span class="ot">&lt;-</span> geo_lines[</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  (table_begin <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>(table_end <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Import the expression matrix</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>expression_data <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">I</span>(stringr<span class="sc">::</span><span class="fu">str_c</span>(expression_lines, <span class="at">collapse =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)),</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">quote =</span> <span class="st">&quot;</span><span class="sc">\&quot;</span><span class="st">&quot;</span>,</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">name_repair =</span> <span class="st">&quot;minimal&quot;</span>,</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">na =</span> <span class="fu">c</span>(<span class="st">&quot;&quot;</span>, <span class="st">&quot;NA&quot;</span>),</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">progress =</span> <span class="cn">FALSE</span></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove the temporary text vector; the imported data is now in expression_data</span></span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(expression_lines)</span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect the imported expression data</span></span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(expression_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 54675    63</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(expression_data[, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+  ID_REF    GSM194397 GSM194398 GSM194399 GSM194400 GSM194401
+  &lt;chr&gt;         &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+1 1007_s_at     1968.     637.     1024.     3158.      528. 
+2 1053_at        167.     202.      441.      162.      144. 
+3 117_at         131.     108.      245.      123.      274. 
+4 121_at         353.     310.      263.      279.      368. 
+5 1255_g_at       41       24.9      26.6      22.8      21.4
+6 1294_at        314.     248.      199.      179.      247. </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(expression_data[, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [54,675 × 6] (S3: tbl_df/tbl/data.frame)
+ $ ID_REF   : chr [1:54675] &quot;1007_s_at&quot; &quot;1053_at&quot; &quot;117_at&quot; &quot;121_at&quot; ...
+ $ GSM194397: num [1:54675] 1968 167 131 353 41 ...
+ $ GSM194398: num [1:54675] 636.6 201.6 108.3 309.7 24.9 ...
+ $ GSM194399: num [1:54675] 1023.8 441.2 244.6 262.8 26.6 ...
+ $ GSM194400: num [1:54675] 3157.6 162.3 123.3 279 22.8 ...
+ $ GSM194401: num [1:54675] 528.2 144.1 274.2 368 21.4 ...</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_check-dimensions</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the complete dataset dimensions</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Expression matrix dimensions:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Expression matrix dimensions:</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">dim</span>(expression_data))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 54675    63</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Sample metadata dimensions:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Sample metadata dimensions:</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">dim</span>(sample_metadata))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 62  4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count how many samples belong to each original GEO category</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Number of samples in each original GEO category:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Number of samples in each original GEO category:</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  sample_metadata <span class="sc">%&gt;%</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(characteristic_1, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 2
+  characteristic_1     n
+  &lt;chr&gt;            &lt;int&gt;
+1 non-BLC             21
+2 Basal               18
+3 NO                  12
+4 NB                   7
+5 BRCA1                4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect all sample titles and classifications</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  sample_metadata <span class="sc">%&gt;%</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(sample_id, sample_title, characteristic_1),</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">n =</span> <span class="cn">Inf</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 62 × 3
+   sample_id sample_title             characteristic_1
+   &lt;chr&gt;     &lt;chr&gt;                    &lt;chr&gt;           
+ 1 GSM194397 Basal (T118)             Basal           
+ 2 GSM194398 Basal (T134)             Basal           
+ 3 GSM194399 Basal (T140)             Basal           
+ 4 GSM194400 Basal (T141)             Basal           
+ 5 GSM194401 Basal (T146)             Basal           
+ 6 GSM194402 Basal (T147)             Basal           
+ 7 GSM194403 Basal (T149)             Basal           
+ 8 GSM194404 Basal (T133)             Basal           
+ 9 GSM194405 Basal (T21)              Basal           
+10 GSM194406 Basal (T56)              Basal           
+11 GSM194407 Basal (T116)             Basal           
+12 GSM194408 Basal (T144)             Basal           
+13 GSM194409 Basal (T129)             Basal           
+14 GSM194410 Basal (T143)             Basal           
+15 GSM194411 Basal (T38)              Basal           
+16 GSM194412 Basal (T123)             Basal           
+17 GSM194413 Basal (T137)             Basal           
+18 GSM194414 Basal (T130)             Basal           
+19 GSM194415 BRCA1 (T636)             BRCA1           
+20 GSM194416 BRCA1 (T151)             BRCA1           
+21 GSM194417 BRCA1 (T152)             BRCA1           
+22 GSM194418 BRCA1 (T911)             BRCA1           
+23 GSM194419 Non-BLC (T183)           non-BLC         
+24 GSM194420 Non-BLC (T117)           non-BLC         
+25 GSM194421 Non-BLC (T115)           non-BLC         
+26 GSM194422 Non-BLC (T175)           non-BLC         
+27 GSM194423 Non-BLC (T178)           non-BLC         
+28 GSM194424 Non-BLC (T74)            non-BLC         
+29 GSM194425 Non-BLC (T162)           non-BLC         
+30 GSM194426 Non-BLC (T145)           non-BLC         
+31 GSM194427 Non-BLC (T119)           non-BLC         
+32 GSM194428 Non-BLC (T188)           non-BLC         
+33 GSM194429 Non-BLC (T37)            non-BLC         
+34 GSM194430 Non-BLC (T30)            non-BLC         
+35 GSM194431 Non-BLC (T84)            non-BLC         
+36 GSM194432 Non-BLC (T81)            non-BLC         
+37 GSM194433 Non-BLC (T50)            non-BLC         
+38 GSM194434 Non-BLC (T4)             non-BLC         
+39 GSM194435 Non-BLC (T41)            non-BLC         
+40 GSM194436 Non-BLC (T73)            non-BLC         
+41 GSM194437 Non-BLC (T92)            non-BLC         
+42 GSM194438 Non-BLC (T161)           non-BLC         
+43 GSM194439 Non-BLC (T44)            non-BLC         
+44 GSM194440 Normal organelle (NE9)   NO              
+45 GSM194441 Normal organelle (NE1)   NO              
+46 GSM194442 Normal organelle (NE2)   NO              
+47 GSM194443 Normal organelle (NE3)   NO              
+48 GSM194444 Normal organelle (NE4)   NO              
+49 GSM194445 Normal organelle (NE5)   NO              
+50 GSM194446 Normal organelle (NE6)   NO              
+51 GSM194447 Normal organelle (NE7)   NO              
+52 GSM194448 Normal organelle (NE8)   NO              
+53 GSM194449 Normal organelle (NE10)  NO              
+54 GSM194450 Normal organelle (NE768) NO              
+55 GSM194451 Normal organelle (NE817) NO              
+56 GSM194452 Normal breast (B42)      NB              
+57 GSM194453 Normal breast (B58)      NB              
+58 GSM194454 Normal breast (B60)      NB              
+59 GSM194455 Normal breast (B64)      NB              
+60 GSM194456 Normal breast (B69)      NB              
+61 GSM194457 Normal breast (B83)      NB              
+62 GSM194458 Normal breast (B87)      NB              </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_check-expression-values</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate basic expression statistics</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>expression_values <span class="ot">&lt;-</span> <span class="fu">unlist</span>(expression_data[<span class="sc">-</span><span class="dv">1</span>], <span class="at">use.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(expression_values)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-5899.13    28.18    62.99   216.75   157.68 41916.43 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Minimum expression value:&quot;</span>, <span class="fu">min</span>(expression_values), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Minimum expression value: -5899.127 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Maximum expression value:&quot;</span>, <span class="fu">max</span>(expression_values), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Maximum expression value: 41916.43 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mean expression value:&quot;</span>, <span class="fu">mean</span>(expression_values), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean expression value: 216.7536 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Standard deviation:&quot;</span>, <span class="fu">sd</span>(expression_values), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Standard deviation: 727.247 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove the temporary vector to keep the R environment cleaner</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(expression_values)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_classify-samples</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign each sample to its biological tissue group</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>sample_metadata <span class="ot">&lt;-</span> sample_metadata <span class="sc">%&gt;%</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">tissue_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>      characteristic_1 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Basal&quot;</span>, <span class="st">&quot;non-BLC&quot;</span>, <span class="st">&quot;BRCA1&quot;</span>) <span class="sc">~</span> <span class="st">&quot;Tumour&quot;</span>,</span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>      characteristic_1 <span class="sc">==</span> <span class="st">&quot;NB&quot;</span> <span class="sc">~</span> <span class="st">&quot;Normal breast&quot;</span>,</span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>      characteristic_1 <span class="sc">==</span> <span class="st">&quot;NO&quot;</span> <span class="sc">~</span> <span class="st">&quot;Normal organelle&quot;</span>,</span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_character_</span></span>
+<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Check whether every sample received a classification</span></span>
+<span id="cb62-16"><a href="#cb62-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">any</span>(<span class="fu">is.na</span>(sample_metadata<span class="sc">$</span>tissue_group))) {</span>
+<span id="cb62-17"><a href="#cb62-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Some samples could not be assigned to a tissue group.&quot;</span>)</span>
+<span id="cb62-18"><a href="#cb62-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb62-19"><a href="#cb62-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-20"><a href="#cb62-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the resulting group sizes</span></span>
+<span id="cb62-21"><a href="#cb62-21" aria-hidden="true" tabindex="-1"></a>sample_metadata <span class="sc">%&gt;%</span></span>
+<span id="cb62-22"><a href="#cb62-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(tissue_group, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  tissue_group         n
+  &lt;chr&gt;            &lt;int&gt;
+1 Tumour              43
+2 Normal organelle    12
+3 Normal breast        7</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_validate-data</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the number of samples in both objects</span></span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Samples in metadata:&quot;</span>, <span class="fu">nrow</span>(sample_metadata), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Samples in metadata: 62 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Samples in expression matrix:&quot;</span>, <span class="fu">ncol</span>(expression_data) <span class="sc">-</span> <span class="dv">1</span>, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Samples in expression matrix: 62 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check whether sample IDs match</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>expression_sample_ids <span class="ot">&lt;-</span> <span class="fu">colnames</span>(expression_data)[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;All expression samples have metadata:&quot;</span>,</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">all</span>(expression_sample_ids <span class="sc">%in%</span> sample_metadata<span class="sc">$</span>sample_id),</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span></span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>All expression samples have metadata: TRUE </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;All metadata samples have expression data:&quot;</span>,</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">all</span>(sample_metadata<span class="sc">$</span>sample_id <span class="sc">%in%</span> expression_sample_ids),</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>All metadata samples have expression data: TRUE </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for duplicated probe identifiers</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Duplicated probe IDs:&quot;</span>,</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(<span class="fu">duplicated</span>(expression_data<span class="sc">$</span>ID_REF)),</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span></span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Duplicated probe IDs: 0 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for missing expression values</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Missing expression values:&quot;</span>,</span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(<span class="fu">is.na</span>(expression_data[<span class="sc">-</span><span class="dv">1</span>])),</span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span></span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Missing expression values: 0 </code></pre>
+</div>
 </div>
 </section>
 <section id="save-output" class="level2">
 <h2 class="anchored" data-anchor-id="save-output">Save output</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: write_tsv(dat_load, here(&quot;data&quot;, &quot;01_dat_load.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_save</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define output file paths</span></span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>expression_output <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;01_dat_load.tsv&quot;</span>)</span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a>metadata_output <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;01_sample_metadata.tsv&quot;</span>)</span>
+<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-8"><a href="#cb76-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Save expression matrix</span></span>
+<span id="cb76-9"><a href="#cb76-9" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">write_tsv</span>(</span>
+<span id="cb76-10"><a href="#cb76-10" aria-hidden="true" tabindex="-1"></a>  expression_data,</span>
+<span id="cb76-11"><a href="#cb76-11" aria-hidden="true" tabindex="-1"></a>  expression_output</span>
+<span id="cb76-12"><a href="#cb76-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb76-13"><a href="#cb76-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-14"><a href="#cb76-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Save sample metadata</span></span>
+<span id="cb76-15"><a href="#cb76-15" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">write_tsv</span>(</span>
+<span id="cb76-16"><a href="#cb76-16" aria-hidden="true" tabindex="-1"></a>  sample_metadata,</span>
+<span id="cb76-17"><a href="#cb76-17" aria-hidden="true" tabindex="-1"></a>  metadata_output</span>
+<span id="cb76-18"><a href="#cb76-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb76-19"><a href="#cb76-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-20"><a href="#cb76-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm that both files were created</span></span>
+<span id="cb76-21"><a href="#cb76-21" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(expression_output) <span class="sc">||</span></span>
+<span id="cb76-22"><a href="#cb76-22" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">file.exists</span>(metadata_output)) {</span>
+<span id="cb76-23"><a href="#cb76-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;One or more output files could not be created.&quot;</span>)</span>
+<span id="cb76-24"><a href="#cb76-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb76-25"><a href="#cb76-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-26"><a href="#cb76-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Output files successfully saved:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Output files successfully saved:</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(expression_output, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>/net/pupil1/home/people/s260367/projects/group12_project/data/01_dat_load.tsv </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(metadata_output, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>/net/pupil1/home/people/s260367/projects/group12_project/data/01_sample_metadata.tsv </code></pre>
+</div>
 </div>
 </section>
-</section>
-<section id="clean" class="level1">
-<h1>02 Clean</h1>
-<section id="purpose-2" class="level2">
-<h2 class="anchored" data-anchor-id="purpose-2">Purpose</h2>
-<p>Clean sample metadata, identify comparison groups, handle missing/duplicate IDs and probe annotations.</p>
-</section>
-<section id="input-output-1" class="level2">
-<h2 class="anchored" data-anchor-id="input-output-1">Input / Output</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th></th>
-<th>File</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Reads</strong></td>
-<td><code>data/01_dat_load.tsv</code></td>
-</tr>
-<tr class="even">
-<td><strong>Writes</strong></td>
-<td><code>data/02_dat_clean.tsv</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="setup-1" class="level2">
-<h2 class="anchored" data-anchor-id="setup-1">Setup</h2>
+<section id="final-validation" class="level2">
+<h2 class="anchored" data-anchor-id="final-validation">Final validation</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse) </span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here) </span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">&quot;R&quot;</span>, <span class="st">&quot;99_proj_func.R&quot;</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: 01_final-validation</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the saved files back into R</span></span>
+<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>saved_expression <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
+<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a>  expression_output,</span>
+<span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb82-8"><a href="#cb82-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb82-9"><a href="#cb82-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-10"><a href="#cb82-10" aria-hidden="true" tabindex="-1"></a>saved_metadata <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
+<span id="cb82-11"><a href="#cb82-11" aria-hidden="true" tabindex="-1"></a>  metadata_output,</span>
+<span id="cb82-12"><a href="#cb82-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb82-13"><a href="#cb82-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb82-14"><a href="#cb82-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-15"><a href="#cb82-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Check dimensions</span></span>
+<span id="cb82-16"><a href="#cb82-16" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb82-17"><a href="#cb82-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">identical</span>(<span class="fu">dim</span>(saved_expression), <span class="fu">dim</span>(expression_data)),</span>
+<span id="cb82-18"><a href="#cb82-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">identical</span>(<span class="fu">dim</span>(saved_metadata), <span class="fu">dim</span>(sample_metadata))</span>
+<span id="cb82-19"><a href="#cb82-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb82-20"><a href="#cb82-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-21"><a href="#cb82-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Check sample identifiers</span></span>
+<span id="cb82-22"><a href="#cb82-22" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb82-23"><a href="#cb82-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">identical</span>(</span>
+<span id="cb82-24"><a href="#cb82-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">colnames</span>(saved_expression)[<span class="sc">-</span><span class="dv">1</span>],</span>
+<span id="cb82-25"><a href="#cb82-25" aria-hidden="true" tabindex="-1"></a>    saved_metadata<span class="sc">$</span>sample_id</span>
+<span id="cb82-26"><a href="#cb82-26" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb82-27"><a href="#cb82-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb82-28"><a href="#cb82-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-29"><a href="#cb82-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Check tissue group counts</span></span>
+<span id="cb82-30"><a href="#cb82-30" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(saved_metadata <span class="sc">%&gt;%</span> <span class="fu">count</span>(tissue_group))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  tissue_group         n
+  &lt;chr&gt;            &lt;int&gt;
+1 Normal breast        7
+2 Normal organelle    12
+3 Tumour              43</code></pre>
 </div>
-</section>
-<section id="load-data-1" class="level2">
-<h2 class="anchored" data-anchor-id="load-data-1">Load data</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace with the real loading code</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># dat_load &lt;- read_tsv(here(&quot;data&quot;, &quot;01_dat_load.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm successful validation</span></span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">All saved output validation checks passed!</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+All saved output validation checks passed!</code></pre>
 </div>
-</section>
-<section id="initial-checks-1" class="level2">
-<h2 class="anchored" data-anchor-id="initial-checks-1">Initial checks</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: dimensions, column types, missing values, sample IDs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="save-output-1" class="level2">
-<h2 class="anchored" data-anchor-id="save-output-1">Save output</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: write_tsv(dat_clean, here(&quot;data&quot;, &quot;02_dat_clean.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-</section>
-<section id="augment" class="level1">
-<h1>03 Augment</h1>
-<section id="purpose-3" class="level2">
-<h2 class="anchored" data-anchor-id="purpose-3">Purpose</h2>
-<p>Create derived variables and analysis-ready structure.</p>
-</section>
-<section id="input-output-2" class="level2">
-<h2 class="anchored" data-anchor-id="input-output-2">Input / Output</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th></th>
-<th>File</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Reads</strong></td>
-<td><code>data/02_dat_clean.tsv</code></td>
-</tr>
-<tr class="even">
-<td><strong>Writes</strong></td>
-<td><code>data/03_dat_aug.tsv</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="setup-2" class="level2">
-<h2 class="anchored" data-anchor-id="setup-2">Setup</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">&quot;R&quot;</span>, <span class="st">&quot;99_proj_func.R&quot;</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="load-data-2" class="level2">
-<h2 class="anchored" data-anchor-id="load-data-2">Load data</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace with the real loading code</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># dat_clean &lt;- read_tsv(here(&quot;data&quot;, &quot;02_dat_clean.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="initial-checks-2" class="level2">
-<h2 class="anchored" data-anchor-id="initial-checks-2">Initial checks</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: dimensions, column types, missing values, sample IDs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="save-output-2" class="level2">
-<h2 class="anchored" data-anchor-id="save-output-2">Save output</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: write_tsv(dat_load, here(&quot;data&quot;, &quot;03_dat_aug.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-</section>
-<section id="describe" class="level1">
-<h1>04 Describe</h1>
-<section id="purpose-4" class="level2">
-<h2 class="anchored" data-anchor-id="purpose-4">Purpose</h2>
-<p>Sample overview, expression distributions, summary tables and exploratory plots.</p>
-</section>
-<section id="input-output-3" class="level2">
-<h2 class="anchored" data-anchor-id="input-output-3">Input / Output</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th></th>
-<th>File</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Reads</strong></td>
-<td><code>data/03_dat_aug.tsv</code></td>
-</tr>
-<tr class="even">
-<td><strong>Writes</strong></td>
-<td><code>04_key_plot_1.png</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="setup-3" class="level2">
-<h2 class="anchored" data-anchor-id="setup-3">Setup</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">&quot;R&quot;</span>, <span class="st">&quot;99_proj_func.R&quot;</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="load-data-3" class="level2">
-<h2 class="anchored" data-anchor-id="load-data-3">Load data</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace with the real loading code</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># dat_aug &lt;- read_tsv(here(&quot;data&quot;, &quot;03_dat_aug.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="initial-checks-3" class="level2">
-<h2 class="anchored" data-anchor-id="initial-checks-3">Initial checks</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: dimensions, column types, missing values, sample IDs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="save-output-3" class="level2">
-<h2 class="anchored" data-anchor-id="save-output-3">Save output</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: create the plot</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-</section>
-<section id="analysis-1" class="level1">
-<h1>05 Analysis 1</h1>
-<section id="purpose-5" class="level2">
-<h2 class="anchored" data-anchor-id="purpose-5">Purpose</h2>
-<p>Primary tumour-versus-normal differential-expression analysis.</p>
-</section>
-<section id="input-output-4" class="level2">
-<h2 class="anchored" data-anchor-id="input-output-4">Input / Output</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th></th>
-<th>File</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Reads</strong></td>
-<td><code>data/03_dat_aug.tsv</code></td>
-</tr>
-<tr class="even">
-<td><strong>Writes</strong></td>
-<td><code>05_key_plot_2.png</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="setup-4" class="level2">
-<h2 class="anchored" data-anchor-id="setup-4">Setup</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse) </span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here) </span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">&quot;R&quot;</span>, <span class="st">&quot;99_proj_func.R&quot;</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="load-data-4" class="level2">
-<h2 class="anchored" data-anchor-id="load-data-4">Load data</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace with the real loading code </span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># dat_aug &lt;- read_tsv(here(&quot;data&quot;, &quot;03_dat_aug.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="initial-checks-4" class="level2">
-<h2 class="anchored" data-anchor-id="initial-checks-4">Initial checks</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: dimensions, column types, missing values, sample IDs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="save-output-4" class="level2">
-<h2 class="anchored" data-anchor-id="save-output-4">Save output</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: create the plot</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-</section>
-<section id="analysis-2" class="level1">
-<h1>06 Analysis 2</h1>
-<section id="purpose-6" class="level2">
-<h2 class="anchored" data-anchor-id="purpose-6">Purpose</h2>
-<p>Secondary exploratory analysis such as PCA and sample clustering.</p>
-</section>
-<section id="input-output-5" class="level2">
-<h2 class="anchored" data-anchor-id="input-output-5">Input / Output</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th></th>
-<th>File</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Reads</strong></td>
-<td><code>data/03_dat_aug.tsv</code></td>
-</tr>
-<tr class="even">
-<td><strong>Writes</strong></td>
-<td><code>06_key_plot_3.png</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="setup-5" class="level2">
-<h2 class="anchored" data-anchor-id="setup-5">Setup</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)  </span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)  </span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">&quot;R&quot;</span>, <span class="st">&quot;99_proj_func.R&quot;</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="load-data-5" class="level2">
-<h2 class="anchored" data-anchor-id="load-data-5">Load data</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: replace with the real loading code  </span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># dat_aug &lt;- read_tsv(here(&quot;data&quot;, &quot;03_dat_aug.tsv&quot;))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="initial-checks-5" class="level2">
-<h2 class="anchored" data-anchor-id="initial-checks-5">Initial checks</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: dimensions, column types, missing values, sample IDs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="save-output-5" class="level2">
-<h2 class="anchored" data-anchor-id="save-output-5">Save output</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: create the plot</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 </section>

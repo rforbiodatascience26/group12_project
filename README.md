@@ -133,7 +133,7 @@ R/
   04_describe.qmd     descriptive statistics and plots
   05_analysis_1.qmd   differential expression (tumour vs normal)
   06_analysis_2.qmd   PCA / clustering
-  99_proj_func.<R or qmd>   shared helper functions
+  99_proj_func.R   shared helper functions
 results/              HTML output and key plots
 doc/                  presentation.qmd and presentation.html
 ```
