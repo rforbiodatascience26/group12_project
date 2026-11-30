@@ -13,21 +13,21 @@ execute:
 
 ## Gene Expression Analysis of Breast Cancer
 
-:::: {.columns}
+::::: columns
 ::: {.column width="48%"}
-- Breast cancer is a heterogeneous disease, with molecular differences between tumour subtypes.
+-   Breast cancer is a heterogeneous disease, with molecular differences between tumour subtypes.
 
-- Gene expression profiling allows us to investigate differences in transcriptional activity between tissue samples.
+-   Gene expression profiling allows us to investigate differences in transcriptional activity between tissue samples.
 
-- Microarray technology measures the expression levels of thousands of probe sets simultaneously.
+-   Microarray technology measures the expression levels of thousands of probe sets simultaneously.
 
-- Our project investigates gene expression differences between breast tumour samples and normal breast tissue.
+-   Our project investigates gene expression differences between breast tumour samples and normal breast tissue.
 :::
 
 ::: {.column width="52%"}
 ![](images/clipboard-1197712742.png){width="100%" fig-align="center"}
 :::
-::::
+:::::
 
 ::: {style="text-align: center; margin-top: 0.35em; font-size: 0.88em;"}
 **MAIN RESEARCH QUESTION**
@@ -37,59 +37,59 @@ execute:
 
 ## Dataset and Study Design
 
-:::: {.columns}
+::::: columns
 ::: {.column width="52%"}
-| Characteristic | Description |
-|:--|:--|
-| Data source | NCBI Gene Expression Omnibus (GEO) |
-| GEO accession | GSE7904 |
-| Organism | *Homo sapiens* |
-| Platform | GPL570 — Affymetrix Human Genome U133 Plus 2.0 |
-| Total samples | 62 |
-| Expression measurements | 54,675 probe sets |
+| Characteristic          | Description                                    |
+|:------------------------|:-----------------------------------------------|
+| Data source             | NCBI Gene Expression Omnibus (GEO)             |
+| GEO accession           | GSE7904                                        |
+| Organism                | *Homo sapiens*                                 |
+| Platform                | GPL570 — Affymetrix Human Genome U133 Plus 2.0 |
+| Total samples           | 62                                             |
+| Expression measurements | 54,675 probe sets                              |
 :::
 
 ::: {.column width="48%"}
 **Groups used in the main comparison**
 
-- **Tumour:** 43 samples (Basal, non-BLC and BRCA1)
-- **Normal breast:** 7 samples
-- **Normal organelle:** 12 samples — kept separate and excluded from the primary comparison
+-   **Tumour:** 43 samples (Basal, non-BLC and BRCA1)
+-   **Normal breast:** 7 samples
+-   **Normal organelle:** 12 samples — kept separate and excluded from the primary comparison
 
 ![](images/clipboard-3300357376.png){width="100%" fig-align="center"}
 :::
-::::
+:::::
 
 ## Data Acquisition and Initial Data Loading
 
-:::: {.columns}
+:::::: columns
 ::: {.column width="33%"}
 ### 1. Data acquisition
 
-- Retrieved GSE7904 Series Matrix from NCBI GEO.
-- Downloaded the processed expression dataset.
-- Used the existing processed data rather than raw CEL files.
+-   Retrieved GSE7904 Series Matrix from NCBI GEO.
+-   Downloaded the processed expression dataset.
+-   Used the existing processed data rather than raw CEL files.
 :::
 
 ::: {.column width="34%"}
 ### 2. Data extraction
 
-- Extracted the expression matrix from the Series Matrix file.
-- Extracted sample-level metadata from GEO annotations.
-- Matched sample identifiers between expression data and metadata.
+-   Extracted the expression matrix from the Series Matrix file.
+-   Extracted sample-level metadata from GEO annotations.
+-   Matched sample identifiers between expression data and metadata.
 :::
 
 ::: {.column width="33%"}
 ### 3. Initial validation
 
-- Checked sample and probe dimensions.
-- Checked sample identifiers and duplicates.
-- Examined missing values and data structure.
-- Exported structured files for downstream analysis.
+-   Checked sample and probe dimensions.
+-   Checked sample identifiers and duplicates.
+-   Examined missing values and data structure.
+-   Exported structured files for downstream analysis.
 :::
-::::
+::::::
 
-## Data Cleaning and Probe Annotation
+## Data Cleaning, Validation and Final Dataset
 
 ::: content
 -   Kept only the **tumour** and **normal** **breast** samples.
@@ -97,11 +97,7 @@ execute:
 -   Selected the matching sample columns and **ordered** them to match the sample metadata.
 
 -   Matched each probe to its Entrez Gene ID using the GPL570 annotation table.
-:::
 
-## Validation and Final Dataset
-
-::: content
 -   Checked the **dimensions** and **missing values** in the cleaned data and metadata.
 
 -   Checked for **duplicated** probe IDs, sample IDs.
@@ -109,6 +105,7 @@ execute:
 -   Confirmed that the **sample columns** are in the **same order** as the **metadata**.
 
 -   Saved the cleaned expression data and metadata for downstream analysis.
+
 :::
 
 ## Dataset Composition
