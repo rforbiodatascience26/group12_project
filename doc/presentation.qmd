@@ -107,7 +107,6 @@ execute:
 -   Saved the cleaned expression data and metadata for downstream analysis.
 :::
 
-
 ## Dataset Composition
 
 ::::: columns
@@ -120,9 +119,7 @@ execute:
 :::
 :::::
 
-**Key finding:** Global expression distributions overlap between tumour and normal samples.
-Most samples are tumours (43/50), with similar median expression levels across tissue groups but greater variability among tumour samples.
-
+**Key finding:** Global expression distributions overlap between tumour and normal samples. Most samples are tumours (43/50), with similar median expression levels across tissue groups but greater variability among tumour samples.
 
 ## Expression Value Distribution
 
@@ -136,12 +133,11 @@ Most samples are tumours (43/50), with similar median expression levels across t
 ::: {.column width="40%"}
 **Zoomed distribution**
 
-![](../results/figures/histogram_zoomed.png){style="transform: translateX(100px);"width="90%"}
+![](../results/figures/histogram_zoomed.png){style="transform: translateX(100px);" width="90%"}
 :::
 
-
 **Key finding:** Expression values are strongly right-skewed, with most measurements concentrated at low values and a long upper tail.
-::::
+:::::
 
 ## ESR1 Expression Heterogeneity
 
@@ -162,107 +158,27 @@ ESR1 expression varies across samples, with elevated signals in a subset of tumo
 ::::: columns
 ::: {.column width="50%"}
 -   dChip-normalized data
--   Not log2() scaled
--   Mean–variance dependence
+-   Not log2() scaled / Mean–variance dependence
+
 
 VSN-transformation
 
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 100px
-# Extract only numerical expression columns
-expr <- dat_clean_aug |>
-  select(starts_with("GSM")) |>
-  as.matrix()
-# Fit VSN without additional sample-specific calibration
-vsn_fit <- vsn2(expr, calib = "none")
-
-# Transform expression values
-expr_vsn <- predict(vsn_fit, newdata = expr)
-
-# Reconstruct the wide-format dataset
-dat_clean_aug_vsn <- bind_cols(
-  dat_clean_aug |> select(-starts_with("GSM")),
-  as.data.frame(expr_vsn)
-)
-```
-
-\![\](results/figures/05_key_plot_1.png){fig-alt="Relationship between mean expression and standard deviation" width="80%"}
-
-Nest and group by probe
-
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 80px
-dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long |>
-  dplyr::filter(!is.na(probe_id)) |>
-  dplyr::group_by(probe_id) |>
-  tidyr::nest()
-```
+![](../results/figures/05_key_plot_1.png){width="100%" height="350px" style="object-fit: contain;"}
 :::
 
 ::: {.column width="50%"}
-Creating the model object
-
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 100px
-dat_clean_aug_vsn_long_nested <- dat_clean_aug_vsn_long_nested |>
-  ungroup() |>
-  mutate(
-    model_object = map(
-      data,
-      ~lm(expression ~ state, data = .x)
-    ),
-    model_object_tidy = map(
-      model_object,
-      ~tidy(.x, conf.int = TRUE, conf.level = 0.95)
-    )
-  )
-```
 
 Volcano plot
 
-```{r}
-#| echo: true
-#| code-overflow: scroll
-#| code-block-height: 80px
-
-volcano_plot <- ggplot(dat_estimates,
-           aes(x = estimate, y = -log10(p_adj))) +
-           geom_point(
-           aes(color = significant),
-          alpha = 0.5
-         ) +
-         labs(
-         title = "Volcano plot of VSN-transformed expression",
-         x = "Estimated difference in VSN-transformed expression",
-        y = "-log10(adjusted p-value)"
-        )+
-        scale_color_manual(
-        values = c("FALSE" = "#F8766D",
-                    "TRUE" = "#00BFC4")
-        ) +
-      theme_minimal() +
-      theme(legend.position = "none")
-
-
-
-```
-
-\![\](results/figures/05_key_plot_2.png){fig-alt="Volcano plot" width="80%"}
+![](../results/figures/05_key_plot_2.png){width="100%" height="400px" style="object-fit: contain;"}
 :::
-
-::::::
+:::::
 
 ## PCA: from expression matrix to sample map {.smaller}
 
-::::: columns
+:::::: columns
 ::: {.column width="58%"}
-````{.r code-line-numbers="|1-3|5-6|8|10-12"}
+``` {.r code-line-numbers="|1-3|5-6|8|10-12"}
 pca_input <- t(expr_vsn)          # samples x probes
 keep <- apply(pca_input, 2, var) > 0
 pca_input <- pca_input[, keep]    # drop constant probes
@@ -275,25 +191,22 @@ pca_fit <- prcomp(pca_input[, top_probes], scale = TRUE)
 pca_fit |> augment(metadata_aug) |>
   ggplot(aes(.fittedPC1, .fittedPC2, color = tissue_group)) +
   geom_point()
-````
+```
 
 **Key finding:** PC1 and PC2 explain 28% of the variance, and normal breast samples form a distinct cluster (exploratory, only 7 normal samples).
 :::
 
-::: {.column width="42%"}
-::: {.panel-tabset}
+:::: {.column width="42%"}
+::: panel-tabset
 ### PCA
+
 ![](../results/figures/06_pca_scatter.png){fig-alt="PCA of samples coloured by tissue group" height="360px"}
 
 ### Variance
+
 ![](../results/figures/06_variance_plot.png){fig-alt="" height="360px"}
 :::
-:::
-:::::
-
-
+::::
+::::::
 
 ## Slide 10
-
-
-
